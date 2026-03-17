@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics — TerraSense Forest Intelligence</title>
+  <meta name="description" content="AI-powered threat prediction and cross-source signal correlation for Thuringian forests." />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/analytics.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ══════════════════════════════════════
+       SIDEBAR
+  ══════════════════════════════════════ -->
+  <aside class="sidebar" role="navigation" aria-label="Main navigation">
+    <div class="sidebar-logo">
+      <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="14" cy="14" r="14" fill="#2D6A4F"/>
+        <path d="M14 6 C14 6, 8 11, 8 16 C8 19.3 10.7 22 14 22 C17.3 22 20 19.3 20 16 C20 11 14 6 14 6 Z" fill="#52B788"/>
+        <path d="M14 10 C14 10, 10 13.5 10 16.5 C10 18.4 11.8 20 14 20" fill="#2D6A4F" opacity=".6"/>
+        <line x1="14" y1="20" x2="14" y2="24" stroke="#95D5B2" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="sidebar-logo-text">TerraSense</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-item" role="button" tabindex="0" data-href="dashboard.html">
+        <span class="nav-icon">🗺️</span>
+        Map Overview
+      </div>
+      <div class="nav-item" role="button" tabindex="0" data-href="dashboard.html">
+        <span class="nav-icon">🪲</span>
+        Bark Beetle Risk
+      </div>
+      <div class="nav-item" role="button" tabindex="0" data-href="dashboard.html">
+        <span class="nav-icon">🔥</span>
+        Fire Risk
+      </div>
+      <div class="nav-item" role="button" tabindex="0" data-href="dashboard.html">
+        <span class="nav-icon">💧</span>
+        Drought Monitor
+      </div>
+      <div class="nav-item" role="button" tabindex="0" data-href="dashboard.html">
+        <span class="nav-icon">👥</span>
+        Citizen Reports
+      </div>
+      <div class="nav-item active" role="button" tabindex="0" aria-current="page">
+        <span class="nav-icon">📊</span>
+        Analytics
+      </div>
+      <div class="nav-item" role="button" tabindex="0">
+        <span class="nav-icon">⚙️</span>
+        Settings
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-location">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M6 1C4.07 1 2.5 2.57 2.5 4.5C2.5 7.25 6 11 6 11C6 11 9.5 7.25 9.5 4.5C9.5 2.57 7.93 1 6 1ZM6 6C5.17 6 4.5 5.33 4.5 4.5C4.5 3.67 5.17 3 6 3C6.83 3 7.5 3.67 7.5 4.5C7.5 5.33 6.83 6 6 6Z" fill="rgba(255,255,255,.5)"/>
+        </svg>
+        Thuringia, Germany
+      </div>
+      <div class="demo-badge">Demo Mode</div>
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════════════════
+       TOP BAR
+  ══════════════════════════════════════ -->
+  <header class="topbar" role="banner">
+    <div class="search-input">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <circle cx="6" cy="6" r="5" stroke="#6B7280" stroke-width="1.5"/>
+        <path d="M10 10L13 13" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <input type="text" placeholder="Search analytics..." aria-label="Search analytics" />
+    </div>
+
+    <span class="topbar-date" id="topbar-date" aria-live="polite"></span>
+
+    <button class="alert-bell" aria-label="View alerts">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M8 14.5C8.83 14.5 9.5 13.83 9.5 13H6.5C6.5 13.83 7.17 14.5 8 14.5Z" fill="currentColor"/>
+        <path d="M13 10.5V6.75C13 4.43 11.73 2.5 9.5 2V1.5C9.5 0.95 9.05 0.5 8.5 0.5H7.5C6.95 0.5 6.5 0.95 6.5 1.5V2C4.28 2.5 3 4.42 3 6.75V10.5L1.5 12V12.75H14.5V12L13 10.5Z" fill="currentColor"/>
+      </svg>
+      <span class="bell-badge" aria-label="3 alerts">3</span>
+    </button>
+
+    <div class="user-avatar" role="button" tabindex="0" aria-label="User menu — Bauhaus Weimar" title="Bauhaus-Universität Weimar">BW</div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       ANALYTICS MAIN CONTENT
+  ══════════════════════════════════════ -->
+  <main class="analytics-main" role="main" aria-label="Analytics dashboard">
+
+    <!-- ─────────────────────────────────────
+         SECTION 1 — Header + stat cards
+    ───────────────────────────────────── -->
+    <div class="an-title-bar">
+      <div>
+        <h1 class="an-page-title">AI Forest Intelligence — Thuringia</h1>
+        <p class="an-page-subtitle">Cross-source threat prediction powered by satellite imagery, ground sensors, and citizen observations</p>
+      </div>
+      <div class="an-header-right">
+        <span class="an-updated-label">Last updated: <strong id="analytics-time">–</strong></span>
+        <button class="an-refresh-btn" aria-label="Refresh data">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M12 7A5 5 0 1 1 7 2V0L10.5 3.5 7 7V5a3 3 0 1 0 3 3h2Z" fill="currentColor"/>
+          </svg>
+          Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 stat cards -->
+    <div class="an-stat-cards">
+
+      <!-- Card 1: Overall Forest Health -->
+      <div class="an-stat-card">
+        <div class="an-ring-wrap" aria-hidden="true">
+          <svg class="an-ring-svg" viewBox="0 0 36 36">
+            <circle class="an-ring-bg" cx="18" cy="18" r="15.9"/>
+            <circle class="an-ring-fill" cx="18" cy="18" r="15.9" stroke="#D97706" data-pct="67"/>
+          </svg>
+          <div class="an-ring-num">67%</div>
+        </div>
+        <div class="an-stat-info">
+          <div class="an-stat-value"><span data-count="67">0</span>%</div>
+          <div class="an-stat-label">Overall Forest Health</div>
+          <div class="an-stat-pill" style="background:#FEF3C7;color:#92400E;">⚠ Concerning</div>
+        </div>
+      </div>
+
+      <!-- Card 2: Active Threats -->
+      <div class="an-stat-card">
+        <div class="an-stat-icon-wrap" style="background:#FEE2E2;" aria-hidden="true">
+          <span style="font-size:26px;">🚨</span>
+        </div>
+        <div class="an-stat-info">
+          <div class="an-stat-value" style="color:#DC2626;"><span data-count="8">0</span></div>
+          <div class="an-stat-label">Active Threats</div>
+          <div class="an-stat-pill" style="background:#FEE2E2;color:#B91C1C;">3 Critical</div>
+        </div>
+      </div>
+
+      <!-- Card 3: Prediction Accuracy -->
+      <div class="an-stat-card">
+        <div class="an-ring-wrap" aria-hidden="true">
+          <svg class="an-ring-svg" viewBox="0 0 36 36">
+            <circle class="an-ring-bg" cx="18" cy="18" r="15.9"/>
+            <circle class="an-ring-fill" cx="18" cy="18" r="15.9" stroke="#16A34A" data-pct="94"/>
+          </svg>
+          <div class="an-ring-num" style="font-size:9.5px;">94.2%</div>
+        </div>
+        <div class="an-stat-info">
+          <div class="an-stat-value" style="color:#16A34A;"><span data-count="94.2">0</span>%</div>
+          <div class="an-stat-label">Predictions Accuracy</div>
+          <div class="an-stat-pill" style="background:#DCFCE7;color:#166534;">✓ High confidence</div>
+        </div>
+      </div>
+
+      <!-- Card 4: Data Sources Active -->
+      <div class="an-stat-card">
+        <div class="an-stat-icon-wrap" style="background:#EFF6FF;" aria-hidden="true">
+          <span style="font-size:26px;">🛰️</span>
+        </div>
+        <div class="an-stat-info">
+          <div class="an-stat-value" style="color:#2563EB;">5<span style="font-size:16px;font-weight:500;color:#9CA3AF;">/6</span></div>
+          <div class="an-stat-label">Data Sources Active</div>
+          <div class="an-stat-pill" style="background:#DBEAFE;color:#1D4ED8;">1 Pending</div>
+        </div>
+      </div>
+
+    </div><!-- /an-stat-cards -->
+
+    <!-- ─────────────────────────────────────
+         SECTION 2 — Multi-threat risk matrix
+    ───────────────────────────────────── -->
+    <div class="an-card">
+      <div class="an-card-header">
+        <div>
+          <h2 class="an-card-title">🗂 Multi-threat risk matrix — next 14 days</h2>
+          <p class="an-card-sub">Each sector assessed across all active threat types. Color indicates severity. Click any row to explore further.</p>
+        </div>
+        <span style="font-size:11px;color:#6B7280;white-space:nowrap;margin-top:4px;">Updated hourly</span>
+      </div>
+      <div class="threat-table-wrap">
+        <table class="threat-table" aria-label="Multi-threat risk matrix">
+          <thead>
+            <tr>
+              <th>Sector</th>
+              <th>🪲 Bark Beetle</th>
+              <th>🔥 Fire Risk</th>
+              <th>💧 Drought</th>
+              <th>📊 Overall</th>
+              <th>Trend</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-sector">Thuringian Forest South</td>
+              <td><span class="t-cell" style="background:#FEE2E2;color:#B91C1C"><span class="t-cell-pct">89%</span><span class="t-cell-label">Critical</span></span></td>
+              <td><span class="t-cell" style="background:#FFEDD5;color:#C2410C"><span class="t-cell-pct">62%</span><span class="t-cell-label">High</span></span></td>
+              <td><span class="t-cell" style="background:#FEE2E2;color:#B91C1C"><span class="t-cell-pct">78%</span><span class="t-cell-label">Severe</span></span></td>
+              <td><span class="t-cell t-overall" style="background:#FEE2E2;color:#B91C1C;border-color:#B91C1C"><span class="t-cell-pct">76%</span><span class="t-cell-label">Critical</span></span></td>
+              <td class="t-trend" style="color:#DC2626">↑ Rising</td>
+            </tr>
+            <tr>
+              <td class="t-sector">Hainich National Park</td>
+              <td><span class="t-cell" style="background:#FFEDD5;color:#C2410C"><span class="t-cell-pct">72%</span><span class="t-cell-label">High</span></span></td>
+              <td><span class="t-cell" style="background:#FEFCE8;color:#A16207"><span class="t-cell-pct">34%</span><span class="t-cell-label">Moderate</span></span></td>
+              <td><span class="t-cell" style="background:#FEFCE8;color:#A16207"><span class="t-cell-pct">45%</span><span class="t-cell-label">Moderate</span></span></td>
+              <td><span class="t-cell t-overall" style="background:#FEF3C7;color:#92400E;border-color:#92400E"><span class="t-cell-pct">50%</span><span class="t-cell-label">Elevated</span></span></td>
+              <td class="t-trend" style="color:#6B7280">→ Stable</td>
+            </tr>
+            <tr>
+              <td class="t-sector">Ilmenau Region</td>
+              <td><span class="t-cell" style="background:#FEF3C7;color:#92400E"><span class="t-cell-pct">58%</span><span class="t-cell-label">Elevated</span></span></td>
+              <td><span class="t-cell" style="background:#FEFCE8;color:#A16207"><span class="t-cell-pct">41%</span><span class="t-cell-label">Moderate</span></span></td>
+              <td><span class="t-cell" style="background:#FFEDD5;color:#C2410C"><span class="t-cell-pct">67%</span><span class="t-cell-label">High</span></span></td>
+              <td><span class="t-cell t-overall" style="background:#FEF3C7;color:#92400E;border-color:#92400E"><span class="t-cell-pct">55%</span><span class="t-cell-label">Elevated</span></span></td>
+              <td class="t-trend" style="color:#DC2626">↑ Rising</td>
+            </tr>
+            <tr>
+              <td class="t-sector">Schwarza Valley</td>
+              <td><span class="t-cell" style="background:#FEFCE8;color:#A16207"><span class="t-cell-pct">45%</span><span class="t-cell-label">Moderate</span></span></td>
+              <td><span class="t-cell" style="background:#DCFCE7;color:#166534"><span class="t-cell-pct">28%</span><span class="t-cell-label">Low</span></span></td>
+              <td><span class="t-cell" style="background:#FEFCE8;color:#A16207"><span class="t-cell-pct">52%</span><span class="t-cell-label">Moderate</span></span></td>
+              <td><span class="t-cell t-overall" style="background:#FEFCE8;color:#A16207;border-color:#A16207"><span class="t-cell-pct">42%</span><span class="t-cell-label">Moderate</span></span></td>
+              <td class="t-trend" style="color:#16A34A">↓ Declining</td>
+            </tr>
+            <tr>
+              <td class="t-sector">Saalfeld Forests</td>
+              <td><span class="t-cell" style="background:#DCFCE7;color:#166534"><span class="t-cell-pct">31%</span><span class="t-cell-label">Low</span></span></td>
+              <td><span class="t-cell" style="background:#DCFCE7;color:#166534"><span class="t-cell-pct">22%</span><span class="t-cell-label">Low</span></span></td>
+              <td><span class="t-cell" style="background:#FEFCE8;color:#A16207"><span class="t-cell-pct">38%</span><span class="t-cell-label">Moderate</span></span></td>
+              <td><span class="t-cell t-overall" style="background:#DCFCE7;color:#166534;border-color:#166534"><span class="t-cell-pct">30%</span><span class="t-cell-label">Low</span></span></td>
+              <td class="t-trend" style="color:#6B7280">→ Stable</td>
+            </tr>
+            <tr>
+              <td class="t-sector">Kyffhäuser</td>
+              <td><span class="t-cell" style="background:#DCFCE7;color:#166534"><span class="t-cell-pct">18%</span><span class="t-cell-label">Low</span></span></td>
+              <td><span class="t-cell" style="background:#FEFCE8;color:#A16207"><span class="t-cell-pct">45%</span><span class="t-cell-label">Moderate</span></span></td>
+              <td><span class="t-cell" style="background:#DCFCE7;color:#166534"><span class="t-cell-pct">25%</span><span class="t-cell-label">Low</span></span></td>
+              <td><span class="t-cell t-overall" style="background:#DCFCE7;color:#166534;border-color:#166534"><span class="t-cell-pct">29%</span><span class="t-cell-label">Low</span></span></td>
+              <td class="t-trend" style="color:#6B7280">→ Stable</td>
+            </tr>
+            <tr>
+              <td class="t-sector">Jena Forests</td>
+              <td><span class="t-cell" style="background:#FEFCE8;color:#A16207"><span class="t-cell-pct">35%</span><span class="t-cell-label">Moderate</span></span></td>
+              <td><span class="t-cell" style="background:#DCFCE7;color:#166534"><span class="t-cell-pct">31%</span><span class="t-cell-label">Low</span></span></td>
+              <td><span class="t-cell" style="background:#FEFCE8;color:#A16207"><span class="t-cell-pct">41%</span><span class="t-cell-label">Moderate</span></span></td>
+              <td><span class="t-cell t-overall" style="background:#FEFCE8;color:#A16207;border-color:#A16207"><span class="t-cell-pct">36%</span><span class="t-cell-label">Moderate</span></span></td>
+              <td class="t-trend" style="color:#6B7280">→ Stable</td>
+            </tr>
+            <tr>
+              <td class="t-sector">Harz Edge</td>
+              <td><span class="t-cell" style="background:#FEF3C7;color:#92400E"><span class="t-cell-pct">52%</span><span class="t-cell-label">Elevated</span></span></td>
+              <td><span class="t-cell" style="background:#FEFCE8;color:#A16207"><span class="t-cell-pct">38%</span><span class="t-cell-label">Moderate</span></span></td>
+              <td><span class="t-cell" style="background:#FEF3C7;color:#92400E"><span class="t-cell-pct">58%</span><span class="t-cell-label">Elevated</span></span></td>
+              <td><span class="t-cell t-overall" style="background:#FEF3C7;color:#92400E;border-color:#92400E"><span class="t-cell-pct">49%</span><span class="t-cell-label">Elevated</span></span></td>
+              <td class="t-trend" style="color:#DC2626">↑ Rising</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div><!-- /threat matrix card -->
+
+    <!-- ─────────────────────────────────────
+         SECTION 3 — Two charts side by side
+    ───────────────────────────────────── -->
+    <div class="an-charts-row">
+
+      <!-- Left: Line chart — bark beetle trend -->
+      <div class="an-card" style="margin-bottom:0">
+        <div class="an-card-header">
+          <div>
+            <h2 class="an-card-title">📈 Bark beetle risk trend — 12 months</h2>
+            <p class="an-card-sub">Apr 2025 – Mar 2026 · Three key sectors · Risk score (0–100%)</p>
+          </div>
+        </div>
+        <div class="an-chart-body">
+          <div class="an-chart-wrap">
+            <canvas id="beetle-trend-chart" aria-label="Bark beetle risk trend line chart"></canvas>
+          </div>
+          <p class="an-chart-caption">Bark beetle risk accelerating since January — driven by mild winter and early spring warmth. Thuringian Forest South now at critical threshold.</p>
+        </div>
+      </div>
+
+      <!-- Right: Doughnut chart — threat distribution -->
+      <div class="an-card" style="margin-bottom:0">
+        <div class="an-card-header">
+          <div>
+            <h2 class="an-card-title">🥧 Threat distribution by type</h2>
+            <p class="an-card-sub">Share of active risk indicators across all monitored sectors</p>
+          </div>
+        </div>
+        <div class="an-chart-body">
+          <div class="an-chart-wrap an-doughnut-outer">
+            <canvas id="threat-doughnut-chart" aria-label="Threat distribution doughnut chart"></canvas>
+          </div>
+          <p class="an-chart-caption">Bark beetle remains dominant threat — 42% of all risk indicators. Drought stress rising sharply since Feb 2026.</p>
+        </div>
+      </div>
+
+    </div><!-- /charts row -->
+    <div style="margin-bottom:24px;"></div>
+
+    <!-- ─────────────────────────────────────
+         SECTION 4 — AI Correlation Engine
+    ───────────────────────────────────── -->
+    <div class="an-card">
+      <div class="an-card-header">
+        <div>
+          <h2 class="an-card-title">🧠 How TerraSense predicts threats — cross-source signal correlation</h2>
+          <p class="an-card-sub">Traditional monitoring detects damage <em>after</em> it's visible. TerraSense correlates data across sources to predict threats <strong>2–4 weeks before visible symptoms.</strong></p>
+        </div>
+        <span class="an-confidence-badge" style="background:#DCFCE7;color:#166534;flex-shrink:0;margin-top:4px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#16A34A;display:inline-block;"></span>
+          3 active predictions
+        </span>
+      </div>
+      <div class="an-corr-pipeline">
+
+        <!-- Prediction 1 — CRITICAL -->
+        <div class="an-pred-card" style="border-left-color:#DC2626;">
+          <div class="an-pred-title">🔴 CRITICAL: Bark beetle mass emergence predicted — Thuringian Forest South</div>
+          <div class="an-pred-meta">Confidence: <strong>91%</strong> &nbsp;·&nbsp; Expected: within 7–10 days</div>
+          <div class="an-signals">
+            <div class="an-sig-row">
+              <span class="an-sig-label">Satellite NDVI: -41% decline over 21 days</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#DC2626" data-target="95"></div></div>
+              <span class="an-sig-pct">95%</span>
+            </div>
+            <div class="an-sig-row">
+              <span class="an-sig-label">Soil temperature: +3.2°C above seasonal avg</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#DC2626" data-target="88"></div></div>
+              <span class="an-sig-pct">88%</span>
+            </div>
+            <div class="an-sig-row">
+              <span class="an-sig-label">Drought index: severe — 31mm precipitation deficit</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#DC2626" data-target="82"></div></div>
+              <span class="an-sig-pct">82%</span>
+            </div>
+            <div class="an-sig-row">
+              <span class="an-sig-label">Citizen reports: 4 verified beetle sightings in zone</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#DC2626" data-target="75"></div></div>
+              <span class="an-sig-pct">75%</span>
+            </div>
+            <div class="an-sig-row">
+              <span class="an-sig-label">Historical pattern: matches 2019 and 2023 outbreak signatures</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#DC2626" data-target="90"></div></div>
+              <span class="an-sig-pct">90%</span>
+            </div>
+          </div>
+          <div class="an-pred-footer">
+            <div class="an-pred-action-label">Recommended Action</div>
+            Recommend immediate pheromone trap deployment and targeted sanitary felling in BZ-01 and BZ-02 zones.
+          </div>
+        </div>
+
+        <!-- Prediction 2 — HIGH -->
+        <div class="an-pred-card" style="border-left-color:#EA580C;">
+          <div class="an-pred-title">🟠 HIGH: Drought-induced canopy stress spreading — Ilmenau Region</div>
+          <div class="an-pred-meta">Confidence: <strong>78%</strong> &nbsp;·&nbsp; Expected: progressive over 14–21 days</div>
+          <div class="an-signals">
+            <div class="an-sig-row">
+              <span class="an-sig-label">Satellite NDVI: -28% decline, accelerating</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#EA580C" data-target="80"></div></div>
+              <span class="an-sig-pct">80%</span>
+            </div>
+            <div class="an-sig-row">
+              <span class="an-sig-label">Soil moisture: 23% — critically low for spruce</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#EA580C" data-target="85"></div></div>
+              <span class="an-sig-pct">85%</span>
+            </div>
+            <div class="an-sig-row">
+              <span class="an-sig-label">Precipitation: 12 days since last rainfall</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#EA580C" data-target="70"></div></div>
+              <span class="an-sig-pct">70%</span>
+            </div>
+            <div class="an-sig-row">
+              <span class="an-sig-label">Weather forecast: no rain expected for 7+ days</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#EA580C" data-target="65"></div></div>
+              <span class="an-sig-pct">65%</span>
+            </div>
+            <div class="an-sig-row">
+              <span class="an-sig-label">Sensor humidity: 41% at TH-007, lowest in network</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#EA580C" data-target="72"></div></div>
+              <span class="an-sig-pct">72%</span>
+            </div>
+          </div>
+          <div class="an-pred-footer">
+            <div class="an-pred-action-label">Recommended Action</div>
+            Flag for irrigation assessment and water stress survey. Monitor NDVI trend weekly. Schedule field inspection.
+          </div>
+        </div>
+
+        <!-- Prediction 3 — ELEVATED -->
+        <div class="an-pred-card" style="border-left-color:#D97706;">
+          <div class="an-pred-title">🟡 ELEVATED: Fire risk window opening — Kyffhäuser grasslands</div>
+          <div class="an-pred-meta">Confidence: <strong>64%</strong> &nbsp;·&nbsp; Expected: conditional on wind &gt; 25 km/h</div>
+          <div class="an-signals">
+            <div class="an-sig-row">
+              <span class="an-sig-label">Fuel moisture: dry grassland interface, FWI 15</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#D97706" data-target="60"></div></div>
+              <span class="an-sig-pct">60%</span>
+            </div>
+            <div class="an-sig-row">
+              <span class="an-sig-label">Wind forecast: gusts up to 30 km/h predicted Thursday</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#D97706" data-target="55"></div></div>
+              <span class="an-sig-pct">55%</span>
+            </div>
+            <div class="an-sig-row">
+              <span class="an-sig-label">Temperature: 24°C forecast — above seasonal average</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#D97706" data-target="50"></div></div>
+              <span class="an-sig-pct">50%</span>
+            </div>
+            <div class="an-sig-row">
+              <span class="an-sig-label">Nearest sensor TH-031: normal readings, no smoke signals</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#D97706" data-target="30"></div></div>
+              <span class="an-sig-pct">30%</span>
+            </div>
+            <div class="an-sig-row">
+              <span class="an-sig-label">Historical: 2 fires within 5 km in last 3 years</span>
+              <div class="an-sig-bar-bg"><div class="an-sig-bar-fill" style="background:#D97706" data-target="45"></div></div>
+              <span class="an-sig-pct">45%</span>
+            </div>
+          </div>
+          <div class="an-pred-footer">
+            <div class="an-pred-action-label">Recommended Action</div>
+            Pre-position monitoring resources. Alert regional fire brigade if wind speed exceeds threshold Thursday 10:00–18:00 UTC.
+          </div>
+        </div>
+
+      </div><!-- /an-corr-pipeline -->
+    </div><!-- /correlation card -->
+
+    <!-- ─────────────────────────────────────
+         SECTION 5 — Data source contribution
+    ───────────────────────────────────── -->
+    <div class="an-card">
+      <div class="an-card-header">
+        <div>
+          <h2 class="an-card-title">🔗 Data source reliability and contribution</h2>
+          <p class="an-card-sub">How each source contributes to TerraSense predictions, and real-time reliability metrics</p>
+        </div>
+      </div>
+      <div class="an-sources-grid">
+
+        <!-- Copernicus Sentinel-2 -->
+        <div class="an-src-card">
+          <div class="an-src-name">
+            🛰️ Copernicus Sentinel-2
+            <span class="an-src-status-tag" style="background:#DCFCE7;color:#166534;">● Active</span>
+          </div>
+          <div class="an-src-bar-bg">
+            <div class="an-src-bar-fill" style="background:#2D6A4F" data-target="35"></div>
+          </div>
+          <div class="an-src-meta">
+            <span class="an-src-meta-item">📊 35% of prediction signals</span>
+            <span class="an-src-meta-item">✓ Reliability: <strong>98%</strong></span>
+            <span class="an-src-meta-item">⏱ Latency: 3h</span>
+          </div>
+        </div>
+
+        <!-- Dryad Ground Sensors -->
+        <div class="an-src-card">
+          <div class="an-src-name">
+            📡 Dryad Ground Sensors
+            <span class="an-src-status-tag" style="background:#DCFCE7;color:#166534;">● Active</span>
+          </div>
+          <div class="an-src-bar-bg">
+            <div class="an-src-bar-fill" style="background:#16A34A" data-target="25"></div>
+          </div>
+          <div class="an-src-meta">
+            <span class="an-src-meta-item">📊 25% of prediction signals</span>
+            <span class="an-src-meta-item">✓ Reliability: <strong>96%</strong></span>
+            <span class="an-src-meta-item">⏱ Latency: real-time</span>
+          </div>
+        </div>
+
+        <!-- Weather Stations -->
+        <div class="an-src-card">
+          <div class="an-src-name">
+            🌤️ DWD Weather Stations
+            <span class="an-src-status-tag" style="background:#DCFCE7;color:#166534;">● Active</span>
+          </div>
+          <div class="an-src-bar-bg">
+            <div class="an-src-bar-fill" style="background:#3B82F6" data-target="20"></div>
+          </div>
+          <div class="an-src-meta">
+            <span class="an-src-meta-item">📊 20% of prediction signals</span>
+            <span class="an-src-meta-item">✓ Reliability: <strong>99%</strong></span>
+            <span class="an-src-meta-item">⏱ Latency: 30 min</span>
+          </div>
+        </div>
+
+        <!-- Citizen Reports -->
+        <div class="an-src-card">
+          <div class="an-src-name">
+            👥 Citizen Reports
+            <span class="an-src-status-tag" style="background:#DCFCE7;color:#166534;">● Active</span>
+          </div>
+          <div class="an-src-bar-bg">
+            <div class="an-src-bar-fill" style="background:#8B5CF6" data-target="12"></div>
+          </div>
+          <div class="an-src-meta">
+            <span class="an-src-meta-item">📊 12% of prediction signals</span>
+            <span class="an-src-meta-item">✓ Reliability: <strong>82%</strong> (post-validation)</span>
+            <span class="an-src-meta-item">⏱ Latency: variable</span>
+          </div>
+        </div>
+
+        <!-- EFFIS Fire Index -->
+        <div class="an-src-card">
+          <div class="an-src-name">
+            🔥 EFFIS Fire Danger Index
+            <span class="an-src-status-tag" style="background:#DCFCE7;color:#166534;">● Active</span>
+          </div>
+          <div class="an-src-bar-bg">
+            <div class="an-src-bar-fill" style="background:#EA580C" data-target="8"></div>
+          </div>
+          <div class="an-src-meta">
+            <span class="an-src-meta-item">📊 8% of prediction signals</span>
+            <span class="an-src-meta-item">✓ Reliability: <strong>97%</strong></span>
+            <span class="an-src-meta-item">⏱ Latency: 1h</span>
+          </div>
+        </div>
+
+        <!-- OroraTech — pending -->
+        <div class="an-src-card an-src-pending">
+          <div class="an-src-name" style="color:#92400E;">
+            🛰️ OroraTech Thermal Satellite
+            <span class="an-src-status-tag" style="background:#FEF3C7;color:#92400E;">⏳ Pending</span>
+          </div>
+          <div class="an-src-bar-bg" style="background:#FDE68A;">
+            <div class="an-src-bar-fill" style="background:#D97706" data-target="0"></div>
+          </div>
+          <div class="an-src-meta" style="color:#A16207;">
+            <span class="an-src-meta-item">📊 0% — integration pending</span>
+            <span class="an-src-meta-item">📡 400 km swath · 200 m res</span>
+          </div>
+          <div class="an-src-note">Integration Q2 2026 — expected to increase fire prediction accuracy by <strong>40%</strong> through near-real-time thermal anomaly detection.</div>
+        </div>
+
+      </div><!-- /an-sources-grid -->
+    </div><!-- /sources card -->
+
+    <!-- ─────────────────────────────────────
+         SECTION 6 — Footer insight banner
+    ───────────────────────────────────── -->
+    <div class="an-footer-banner" role="complementary" aria-label="Weekly summary">
+      <div class="an-footer-icon" aria-hidden="true">🌲</div>
+      <div class="an-footer-text">
+        TerraSense processed <strong>2.4 million data points</strong> this week across <strong>5 sources</strong>, generating
+        <strong>23 verified threat predictions</strong> with <strong>94.2% accuracy</strong>.
+        No single data source could achieve this alone — the intelligence comes from the correlation.
+      </div>
+    </div>
+
+  </main><!-- /analytics-main -->
+
+</div><!-- /app-shell -->
+
+<!-- Chart.js — no integrity hash -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="js/analytics.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    TerraAnalytics.init();
+
+    // Topbar clock (same as dashboard)
+    (function () {
+      var el = document.getElementById('topbar-date');
+      function update() {
+        if (!el) return;
+        el.textContent = new Date().toLocaleString('en-GB', {
+          weekday:'short', year:'numeric', month:'short', day:'numeric',
+          hour:'2-digit', minute:'2-digit'
+        });
+      }
+      update();
+      setInterval(update, 30000);
+    })();
+  });
+</script>
+
+</body>
+</html>
