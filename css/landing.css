@@ -26,7 +26,7 @@ body {
     #1B4332 88%,
     #060D08 100%
   );
-  background-attachment: fixed;
+  background-attachment: scroll;
   position: relative;
 }
 
@@ -945,6 +945,7 @@ body {
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
   position: relative;
+  align-items: stretch;
 }
 
 /* Pricing card overrides (they already inherit universal card style) */
@@ -959,7 +960,6 @@ body {
   border-top: 4px solid var(--color-accent);
   background: linear-gradient(135deg, rgba(82,183,136,0.12) 0%, rgba(82,183,136,0.04) 100%);
   box-shadow: 0 0 40px rgba(82,183,136,0.12);
-  position: relative;
 }
 .pricing-card.featured:hover {
   box-shadow: 0 24px 60px rgba(0,0,0,0.35), 0 0 50px rgba(82,183,136,0.15);
@@ -967,18 +967,17 @@ body {
 /* Override ::before top line for featured (has colored top border already) */
 .pricing-card.featured::before { top: 4px; }
 
+/* Badge sits inside card flow — no absolute positioning, no clipping risk */
 .pricing-badge {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--color-accent);
+  display: inline-block;
+  background: #52B788;
   color: #0B1A0F;
   font-size: 12px;
   font-weight: 700;
-  padding: 4px 16px;
-  border-radius: var(--radius-full);
-  white-space: nowrap;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
 }
 .pricing-card h3 {
   font-family: var(--font-body);
@@ -1032,7 +1031,7 @@ body {
   content: '\2013';
   color: rgba(255,255,255,0.18);
 }
-.pricing-card .btn { width: 100%; justify-content: center; }
+.pricing-card .btn { width: 100%; justify-content: center; margin-top: auto; }
 .pricing-card .btn-primary {
   background: #52B788;
   color: #0B1A0F;
@@ -1113,10 +1112,10 @@ body {
   position: relative;
   z-index: 1;
 }
-.about-story > * {
-  max-width: 760px;
-  margin-left: auto;
-  margin-right: auto;
+.about-story-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: left;
 }
 .about-story p {
   font-size: 18px;
