@@ -633,6 +633,20 @@ html, body { height: 100%; overflow: hidden; }
   flex-shrink: 0;
 }
 
+/* ── View transition — panel cards fade in on switch ── */
+@keyframes panelCardIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.right-panel .panel-card {
+  animation: panelCardIn 0.28s ease both;
+}
+.right-panel .panel-card:nth-child(1) { animation-delay: 0s; }
+.right-panel .panel-card:nth-child(2) { animation-delay: 0.05s; }
+.right-panel .panel-card:nth-child(3) { animation-delay: 0.10s; }
+.right-panel .panel-card:nth-child(4) { animation-delay: 0.15s; }
+.right-panel .panel-card:nth-child(5) { animation-delay: 0.20s; }
+
 /* ── Leaflet popup overrides ── */
 .leaflet-popup-content-wrapper {
   border-radius: 10px !important;

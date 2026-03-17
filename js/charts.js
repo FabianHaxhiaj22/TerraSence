@@ -70,7 +70,7 @@
   }
 
   // ── Animated canvas gauge ────────────────────────────
-  function animateGauge(canvasId, targetPct) {
+  function animateGauge(canvasId, targetPct, label) {
     var canvas = document.getElementById(canvasId);
     if (!canvas) return;
 
@@ -80,14 +80,14 @@
     function tick(now) {
       var p    = Math.min((now - start) / duration, 1);
       var ease = 1 - Math.pow(1 - p, 2);
-      drawGauge(canvas, Math.round(ease * targetPct));
+      drawGauge(canvas, Math.round(ease * targetPct), label);
       if (p < 1) requestAnimationFrame(tick);
     }
 
     requestAnimationFrame(tick);
   }
 
-  function drawGauge(canvas, pct) {
+  function drawGauge(canvas, pct, label) {
     var ctx = canvas.getContext('2d');
     var w   = canvas.width;
     var h   = canvas.height;
@@ -125,16 +125,16 @@
     // Sub-label
     ctx.fillStyle = '#6B7280';
     ctx.font      = '500 10px "DM Sans", sans-serif';
-    ctx.fillText('Overall Risk', cx, cy + 12);
+    ctx.fillText(label || 'Overall Risk', cx, cy + 12);
   }
 
-  // ── Public init ──────────────────────────────────────
+  // ── Public API ────────────────────────────────────────
   window.TerraCharts = {
     init: function () {
-      renderPredictionBars('prediction-bars');
-      setTimeout(function () {
-        animateGauge('risk-gauge-canvas', 67);
-      }, 350);
+      // Charts are now rendered by TerraAlerts.switchView — no-op kept for bootstrap compat
+    },
+    renderGauge: function (canvasId, pct, label) {
+      setTimeout(function () { animateGauge(canvasId, pct, label); }, 150);
     }
   };
 
