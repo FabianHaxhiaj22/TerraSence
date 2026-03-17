@@ -39,6 +39,11 @@ All data is simulated for demo purposes but based on realistic coordinates and c
 
 Vanilla HTML · CSS (Grid + Flexbox) · JavaScript · Leaflet.js (CDN) · Google Fonts
 
+## Changelog
+
+- **v0.2.0** — Map with forest health polygons, beetle risk zones, sensor markers, alerts feed, AI predictions
+- **v0.1.0** — Initial project structure, landing page, dashboard layout
+
 ---
 
 *TerraSense © 2026 | Bauhaus-Universität Weimar | Smart Forest Monitoring Challenge*
