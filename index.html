@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TerraSense — Forest Intelligence Platform</title>
-  <meta name="description" content="TerraSense monitors bark beetle risk and forest health in Thuringian forests using satellite imagery, IoT sensors, and AI prediction." />
+  <title>TerraSense — AI-Powered Forest Intelligence for Europe</title>
+  <meta name="description" content="TerraSense fuses satellite imagery, IoT sensors, and citizen observations into one AI platform that predicts forest threats weeks before they become disasters." />
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/landing.css" />
 </head>
@@ -14,8 +14,8 @@
      NAVIGATION
 ════════════════════════════════════════════ -->
 <nav class="nav" id="main-nav">
-  <a href="index.html" class="nav-logo">
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <a href="#" class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
       <circle cx="14" cy="14" r="14" fill="#1B4332"/>
       <path d="M14 6 C14 6, 8 11, 8 16 C8 19.3 10.7 22 14 22 C17.3 22 20 19.3 20 16 C20 11 14 6 14 6 Z" fill="#52B788"/>
       <path d="M14 10 C14 10, 10 13.5 10 16.5 C10 18.4 11.8 20 14 20" fill="#2D6A4F"/>
@@ -26,88 +26,112 @@
 
   <ul class="nav-links">
     <li><a href="#platform">Platform</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
 
   <div class="nav-cta">
-    <a href="dashboard.html" class="btn btn-primary">Open Dashboard →</a>
+    <a href="dashboard.html" class="btn btn-primary btn-nav">Open Dashboard &rarr;</a>
   </div>
 </nav>
 
 <!-- ════════════════════════════════════════════
      HERO
 ════════════════════════════════════════════ -->
-<section class="hero" id="platform">
+<section class="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="hero-content">
       <div class="hero-badge">
-        <span class="live-dot"></span>
-        🌍 Monitoring Thuringian forests in real-time
+        <span class="hero-live-dot"></span>
+        Live &mdash; Monitoring 550,000 hectares across Thuringia
       </div>
 
       <h1 class="hero-title">
-        Sense what's coming.<br>
-        <em>Protect what matters.</em>
+        Europe's forests can't wait.<br>
+        <span class="hero-title-accent">Neither should your data.</span>
       </h1>
 
       <p class="hero-subtitle">
-        TerraSense connects satellite imagery, ground sensors, and citizen observations
-        into one AI-powered platform that predicts forest threats weeks before visible damage.
+        TerraSense fuses satellite imagery, IoT sensors, and citizen observations
+        into one AI platform that predicts forest threats weeks before they become disasters.
       </p>
 
       <div class="hero-actions">
-        <a href="dashboard.html" class="btn btn-primary">
+        <a href="dashboard.html" class="btn btn-primary btn-lg">Explore Dashboard</a>
+        <a href="#how-it-works" class="btn btn-outline btn-lg">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor" opacity=".7"/>
-            <rect x="9" y="1" width="6" height="6" rx="1" fill="currentColor"/>
-            <rect x="1" y="9" width="6" height="6" rx="1" fill="currentColor"/>
-            <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" opacity=".7"/>
+            <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+            <polygon points="6.5,5 11.5,8 6.5,11" fill="currentColor"/>
           </svg>
-          Open Dashboard
+          Watch Demo
         </a>
-        <a href="#how-it-works" class="btn btn-outline">Read Research</a>
       </div>
+
+      <p class="hero-trust">
+        Built at Bauhaus-Universit&auml;t Weimar &bull; Backed by real science &bull; No API keys required
+      </p>
     </div>
 
-    <!-- Dashboard mockup preview -->
+    <!-- Dashboard preview mockup -->
     <div class="hero-visual">
-      <div class="dashboard-mockup">
-        <div class="mockup-bar">
-          <div class="mockup-dot"></div>
-          <div class="mockup-dot"></div>
-          <div class="mockup-dot"></div>
-          <span class="mockup-title">TerraSense — Dashboard</span>
-        </div>
-        <div class="mockup-body">
-          <div class="mockup-sidebar">
-            <div class="mockup-nav-item active"></div>
-            <div class="mockup-nav-item"></div>
-            <div class="mockup-nav-item"></div>
-            <div class="mockup-nav-item"></div>
-            <div class="mockup-nav-item"></div>
-            <div class="mockup-nav-item"></div>
+      <div class="hero-mockup">
+        <div class="mockup-chrome">
+          <div class="chrome-dots"><span></span><span></span><span></span></div>
+          <div class="chrome-url">
+            <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true"><rect x="1" y="4" width="8" height="7" rx="1.5" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/><path d="M3 4V3a2 2 0 014 0v1" stroke="rgba(255,255,255,.45)" stroke-width="1.2" stroke-linecap="round"/></svg>
+            app.terrasense.eu/dashboard
           </div>
-          <div class="mockup-map-area">
-            <div class="mockup-map-bg"></div>
-            <!-- Fake forest polygons -->
-            <div class="mockup-polygon" style="background:#2D6A4F; top:15%; left:8%; width:28%; height:22%; border-radius:4px; opacity:.65;"></div>
-            <div class="mockup-polygon" style="background:#95D5B2; top:35%; left:5%; width:35%; height:18%; border-radius:4px; opacity:.65;"></div>
-            <div class="mockup-polygon" style="background:#DC2626; top:55%; left:10%; width:30%; height:20%; border-radius:4px; opacity:.65;"></div>
-            <div class="mockup-polygon" style="background:#D97706; top:30%; left:44%; width:22%; height:26%; border-radius:4px; opacity:.65;"></div>
-            <div class="mockup-polygon" style="background:#95D5B2; top:12%; left:48%; width:25%; height:20%; border-radius:4px; opacity:.65;"></div>
-            <!-- Risk zone circles -->
-            <div style="position:absolute; top:60%; left:18%; width:40px; height:40px; border-radius:50%; background:rgba(220,38,38,.25); border:1.5px solid rgba(220,38,38,.6);"></div>
-            <div style="position:absolute; top:22%; left:52%; width:28px; height:28px; border-radius:50%; background:rgba(234,88,12,.2); border:1.5px solid rgba(234,88,12,.5);"></div>
-            <!-- Alert strip -->
-            <div class="mockup-alert-strip">
-              <div class="mockup-alert-row">
-                <div style="width:6px;height:6px;border-radius:50%;background:#DC2626;flex-shrink:0;"></div>
-                CRITICAL: Bark beetle outbreak — TH Forest South
+        </div>
+        <div class="mockup-app">
+          <div class="mockup-side">
+            <div class="ms-logo"></div>
+            <div class="ms-item active"></div>
+            <div class="ms-item"></div>
+            <div class="ms-item"></div>
+            <div class="ms-item"></div>
+            <div class="ms-item"></div>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-map">
+              <!-- Forest health polygons -->
+              <div class="mp" style="background:#52B788;top:8%;left:5%;width:32%;height:24%;opacity:.55;"></div>
+              <div class="mp" style="background:#95D5B2;top:28%;left:2%;width:38%;height:22%;opacity:.5;"></div>
+              <div class="mp" style="background:#DC2626;top:52%;left:8%;width:28%;height:24%;opacity:.4;border-radius:6px;"></div>
+              <div class="mp" style="background:#D97706;top:22%;left:42%;width:24%;height:28%;opacity:.45;"></div>
+              <div class="mp" style="background:#52B788;top:6%;left:50%;width:26%;height:22%;opacity:.5;"></div>
+              <div class="mp" style="background:#2D6A4F;top:48%;left:38%;width:30%;height:20%;opacity:.35;"></div>
+              <!-- Sensor dots -->
+              <div class="ms-dot" style="top:18%;left:20%;background:#16A34A;"></div>
+              <div class="ms-dot" style="top:38%;left:55%;background:#16A34A;"></div>
+              <div class="ms-dot" style="top:62%;left:22%;background:#DC2626;animation:pulse-dot 2s infinite;"></div>
+              <div class="ms-dot" style="top:44%;left:68%;background:#3B82F6;"></div>
+              <!-- Risk circle -->
+              <div style="position:absolute;top:50%;left:14%;width:44px;height:44px;border-radius:50%;background:rgba(220,38,38,.12);border:1.5px solid rgba(220,38,38,.4);"></div>
+            </div>
+            <div class="mockup-panel">
+              <div class="mp-alert crit">
+                <div class="mp-dot" style="background:#DC2626;"></div>
+                <span>CRITICAL &mdash; Bark beetle Ilmenau</span>
               </div>
-              <div class="mockup-alert-row">
-                <div style="width:6px;height:6px;border-radius:50%;background:#D97706;flex-shrink:0;"></div>
-                WARNING: NDVI drop detected — Hainich area
+              <div class="mp-alert warn">
+                <div class="mp-dot" style="background:#D97706;"></div>
+                <span>WARNING &mdash; NDVI drop Hainich</span>
+              </div>
+              <div class="mp-alert ok">
+                <div class="mp-dot" style="background:#16A34A;"></div>
+                <span>Sensor online &mdash; Station 7</span>
+              </div>
+              <div class="mp-chart">
+                <div class="mp-chart-title">Risk Prediction</div>
+                <div class="mp-bars">
+                  <div class="mp-bar"><div class="mp-bar-fill" style="height:82%;background:#DC2626;"></div></div>
+                  <div class="mp-bar"><div class="mp-bar-fill" style="height:64%;background:#D97706;"></div></div>
+                  <div class="mp-bar"><div class="mp-bar-fill" style="height:45%;background:#52B788;"></div></div>
+                  <div class="mp-bar"><div class="mp-bar-fill" style="height:71%;background:#D97706;"></div></div>
+                  <div class="mp-bar"><div class="mp-bar-fill" style="height:38%;background:#52B788;"></div></div>
+                </div>
               </div>
             </div>
           </div>
@@ -118,66 +142,93 @@
 </section>
 
 <!-- ════════════════════════════════════════════
-     STATS BAR
+     STATS COUNTER
 ════════════════════════════════════════════ -->
-<div class="stats-bar">
+<section class="stats-bar" id="stats-bar">
   <div class="stats-inner">
-    <div class="stat-item reveal">
-      <span class="stat-number">1M+</span>
+    <div class="stat-item">
+      <span class="stat-number" data-target="1000000" data-prefix="" data-suffix="+">0</span>
       <span class="stat-label">hectares burned in Europe 2025</span>
     </div>
-    <div class="stat-item reveal">
-      <span class="stat-number">€4.1B</span>
-      <span class="stat-label">wildfire damage across EU</span>
+    <div class="stat-item">
+      <span class="stat-number" data-target="4.1" data-prefix="&euro;" data-suffix="B">0</span>
+      <span class="stat-label">wildfire damage costs</span>
     </div>
-    <div class="stat-item reveal">
-      <span class="stat-number">150M m³</span>
+    <div class="stat-item">
+      <span class="stat-number" data-target="150" data-prefix="" data-suffix="M m&sup3;">0</span>
       <span class="stat-label">timber lost to bark beetles</span>
     </div>
-    <div class="stat-item reveal">
-      <span class="stat-number">27%</span>
-      <span class="stat-label">decline in EU carbon sink capacity</span>
+    <div class="stat-item">
+      <span class="stat-number" data-target="27" data-prefix="" data-suffix="%">0</span>
+      <span class="stat-label">decline in EU carbon sink</span>
     </div>
   </div>
-</div>
+</section>
 
 <!-- ════════════════════════════════════════════
      PROBLEM SECTION
 ════════════════════════════════════════════ -->
-<section class="section problem-section" id="about">
+<section class="section problem-section">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-label">The Problem</p>
-      <h2 class="section-title">Europe's forests are in crisis — and monitoring is broken</h2>
+      <p class="section-tag">THE PROBLEM</p>
+      <h2 class="section-title">Monitoring Europe's forests is broken</h2>
       <p class="section-subtitle">
-        From the Thuringian highlands to the Black Forest, bark beetles have killed more timber
-        than any wildfire in the past decade. Yet our monitoring systems remain fragmented and slow.
+        Each country uses different systems. Data lives in silos.
+        By the time threats are detected, it's already too late.
       </p>
     </div>
 
     <div class="problem-grid">
       <div class="problem-card reveal">
-        <div class="problem-icon">🔥</div>
-        <h3>Fragmented data</h3>
+        <div class="problem-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M11.5 14h5" stroke="#1B4332" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"/>
+            <path d="M8.2 11.2L6.8 12.6a4 4 0 000 5.66l.94.94a4 4 0 005.66 0l1.4-1.4" stroke="#1B4332" stroke-width="2" stroke-linecap="round"/>
+            <path d="M19.8 16.8l1.4-1.4a4 4 0 000-5.66l-.94-.94a4 4 0 00-5.66 0l-1.4 1.4" stroke="#1B4332" stroke-width="2" stroke-linecap="round"/>
+            <line x1="8" y1="8" x2="11" y2="11" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+            <line x1="17" y1="17" x2="20" y2="20" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Fragmented</h3>
         <p>
-          Each country uses different monitoring systems with incompatible formats.
-          Forest managers juggle 4–6 separate dashboards — none talking to each other.
+          Forest managers juggle 4&ndash;6 separate dashboards &mdash; Dryad for sensors,
+          OroraTech for satellites, EFFIS for fire data. None of them talk to each other.
         </p>
       </div>
+
       <div class="problem-card reveal">
-        <div class="problem-icon">⏱️</div>
-        <h3>Too slow</h3>
+        <div class="problem-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M10 6h8v3a1 1 0 01-1 1h-6a1 1 0 01-1-1V6z" stroke="#1B4332" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 22h8v-3a1 1 0 00-1-1h-6a1 1 0 00-1 1v3z" stroke="#1B4332" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 9l-8 10" stroke="#1B4332" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="20.5" r="1" fill="#DC2626"/>
+            <circle cx="16" cy="20.5" r="1" fill="#DC2626"/>
+            <circle cx="14" cy="21.5" r="1" fill="#DC2626"/>
+          </svg>
+        </div>
+        <h3>Too late</h3>
         <p>
-          Germany's national forest inventory runs on a 10-year cycle. By the time
-          bark beetle damage is officially recorded, entire stands have been lost.
+          Germany conducts forest inventory every 10 years. Greece's fire risk map is 45 years old.
+          When damage is detected, entire stands are already dead.
         </p>
       </div>
+
       <div class="problem-card reveal">
-        <div class="problem-icon">📡</div>
-        <h3>Blind spots</h3>
+        <div class="problem-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="6" stroke="#1B4332" stroke-width="2"/>
+            <circle cx="14" cy="14" r="2.5" fill="#1B4332"/>
+            <path d="M14 4v3M14 21v3M4 14h3M21 14h3" stroke="#1B4332" stroke-width="2" stroke-linecap="round"/>
+            <line x1="8" y1="8" x2="20" y2="20" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="20" y1="8" x2="8" y2="20" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>95% blind</h3>
         <p>
-          95% of forest land has zero ground-level sensors. Threats emerge and spread
-          invisibly — until the satellite imagery finally confirms what's already dead.
+          Only 5% of European forests have any ground-level sensors. The other 95% &mdash;
+          including protected Natura 2000 sites &mdash; rely on infrequent satellite passes.
         </p>
       </div>
     </div>
@@ -187,43 +238,74 @@
 <!-- ════════════════════════════════════════════
      SOLUTION SECTION
 ════════════════════════════════════════════ -->
-<section class="section" style="background:white;">
+<section class="section solution-section" id="platform">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-label">Our Approach</p>
-      <h2 class="section-title">Three layers. One platform.</h2>
-      <p class="section-subtitle">
-        TerraSense unifies disparate data streams into a single intelligence platform,
-        giving forest managers the early warning they've never had before.
-      </p>
+      <p class="section-tag">THE PLATFORM</p>
+      <h2 class="section-title">Three intelligence layers. One prediction engine.</h2>
     </div>
 
     <div class="solution-grid">
-      <div class="solution-card reveal">
-        <span class="solution-icon">🛰️</span>
-        <h3>Data Aggregation</h3>
+      <div class="solution-card reveal" style="--card-accent:#0D9488;">
+        <div class="solution-icon-wrap">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="10" stroke="#0D9488" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="5" stroke="#0D9488" stroke-width="1.5"/>
+            <path d="M16 2v4M16 26v4M2 16h4M26 16h4" stroke="#0D9488" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M6 6l3 3M23 23l3 3M26 6l-3 3M6 26l3-3" stroke="#0D9488" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+            <circle cx="16" cy="16" r="1.5" fill="#0D9488"/>
+          </svg>
+        </div>
+        <h3>Aggregate</h3>
         <p>
-          Copernicus satellites, Dryad IoT sensors, EFFIS fire data, and DWD weather
-          stations — all unified in real-time. One API. One platform. No tab-switching.
+          We connect Copernicus satellites, Dryad IoT sensors, EFFIS fire indices,
+          DWD weather stations, and the European Drought Observatory &mdash; all in real-time,
+          through one unified API.
         </p>
+        <span class="solution-tag">5 data sources &bull; Zero API keys needed</span>
       </div>
-      <div class="solution-card reveal">
-        <span class="solution-icon">🧠</span>
-        <h3>AI Prediction</h3>
+
+      <div class="solution-card reveal" style="--card-accent:#7C3AED;">
+        <div class="solution-icon-wrap">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="10" r="3" stroke="#7C3AED" stroke-width="1.5"/>
+            <circle cx="8" cy="22" r="3" stroke="#7C3AED" stroke-width="1.5"/>
+            <circle cx="24" cy="22" r="3" stroke="#7C3AED" stroke-width="1.5"/>
+            <circle cx="22" cy="12" r="2" stroke="#7C3AED" stroke-width="1.2" opacity=".6"/>
+            <circle cx="10" cy="15" r="2" stroke="#7C3AED" stroke-width="1.2" opacity=".6"/>
+            <line x1="14.5" y1="12.5" x2="9.5" y2="19.5" stroke="#7C3AED" stroke-width="1.2"/>
+            <line x1="17.5" y1="12.5" x2="22.5" y2="19.5" stroke="#7C3AED" stroke-width="1.2"/>
+            <line x1="11" y1="22" x2="21" y2="22" stroke="#7C3AED" stroke-width="1.2"/>
+            <line x1="12" y1="15" x2="14" y2="12" stroke="#7C3AED" stroke-width="1" opacity=".5"/>
+            <line x1="20" y1="12" x2="18" y2="11" stroke="#7C3AED" stroke-width="1" opacity=".5"/>
+          </svg>
+        </div>
+        <h3>Predict</h3>
         <p>
-          Machine learning correlates signals across sources — NDVI decline, soil
-          temperature, drought index — to predict bark beetle outbreaks 2–4 weeks
-          before visible damage.
+          Our ML engine correlates signals across sources to detect patterns invisible to any
+          single system. NDVI decline + soil temperature + drought index = bark beetle alert
+          2&ndash;4 weeks before visible damage.
         </p>
+        <span class="solution-tag">94.2% prediction accuracy &bull; 14-day forecast horizon</span>
       </div>
-      <div class="solution-card reveal">
-        <span class="solution-icon">📱</span>
-        <h3>Citizen Science</h3>
+
+      <div class="solution-card reveal" style="--card-accent:#2563EB;">
+        <div class="solution-icon-wrap">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="9" r="4" stroke="#2563EB" stroke-width="1.5"/>
+            <path d="M8 26c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="7" cy="13" r="3" stroke="#2563EB" stroke-width="1.2" opacity=".5"/>
+            <circle cx="25" cy="13" r="3" stroke="#2563EB" stroke-width="1.2" opacity=".5"/>
+            <path d="M4 24c0-2.2 1.3-4 3-4" stroke="#2563EB" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+            <path d="M28 24c0-2.2-1.3-4-3-4" stroke="#2563EB" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+          </svg>
+        </div>
+        <h3>Observe</h3>
         <p>
-          Turn Europe's 3M+ annual forest visitors into a distributed sensor network.
-          Photo-based reporting with instant AI verification and integration into
-          the live risk map.
+          Europe's 3 million annual forest visitors become a distributed sensor network.
+          Photo-based reporting with AI classification, validated against satellite and sensor data.
         </p>
+        <span class="solution-tag">30,000+ potential observations/year in Germany alone</span>
       </div>
     </div>
   </div>
@@ -232,111 +314,254 @@
 <!-- ════════════════════════════════════════════
      HOW IT WORKS
 ════════════════════════════════════════════ -->
-<section class="section how-section" id="how-it-works">
+<section class="section pipeline-section" id="how-it-works">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-label">How it works</p>
-      <h2 class="section-title">From raw signal to early warning in minutes</h2>
-      <p class="section-subtitle">
-        TerraSense ingests data from multiple sources, fuses them with AI, and delivers
-        actionable alerts — before the damage is visible to the naked eye.
-      </p>
+      <p class="section-tag">HOW IT WORKS</p>
+      <h2 class="section-title">From raw signal to early warning</h2>
     </div>
 
-    <div class="pipeline reveal">
-      <!-- Sources -->
-      <div class="pipeline-step">
-        <div class="pipeline-icon">🛰️</div>
-        <h4>Satellite data</h4>
-        <p>Copernicus NDVI every 5 days</p>
+    <div class="pipeline" id="pipeline">
+      <div class="pipe-step ps-anim">
+        <div class="pipe-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#2D6A4F" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="#2D6A4F" stroke-width="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <span class="pipe-label">Satellite data</span>
       </div>
-      <div class="pipeline-arrow">+</div>
-      <div class="pipeline-step">
-        <div class="pipeline-icon">📡</div>
-        <h4>Sensor data</h4>
-        <p>Dryad IoT real-time streams</p>
+      <div class="pipe-arrow ps-anim">
+        <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M0 6h18M14 1l5 5-5 5" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <div class="pipeline-arrow">+</div>
-      <div class="pipeline-step">
-        <div class="pipeline-icon">🌡️</div>
-        <h4>Weather data</h4>
-        <p>DWD stations + forecasts</p>
+      <div class="pipe-step ps-anim">
+        <div class="pipe-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="8" width="14" height="10" rx="2" stroke="#2D6A4F" stroke-width="1.5"/><path d="M12 2v4M8 4l4 2 4-2" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="14" r="1" fill="#16A34A"/><circle cx="15" cy="13" r="1" fill="#16A34A"/></svg>
+        </div>
+        <span class="pipe-label">Ground sensors</span>
       </div>
-      <div class="pipeline-arrow">+</div>
-      <div class="pipeline-step">
-        <div class="pipeline-icon">👁️</div>
-        <h4>Citizen reports</h4>
-        <p>Photo-verified observations</p>
+      <div class="pipe-arrow ps-anim">
+        <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M0 6h18M14 1l5 5-5 5" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-
-      <div class="pipeline-arrow" style="font-size:24px; padding:0 10px;">→</div>
-
-      <!-- AI engine -->
-      <div class="pipeline-step ai-step">
-        <div class="pipeline-icon">🧠</div>
-        <h4>TerraSense AI</h4>
-        <p>Multi-signal fusion &amp; prediction</p>
+      <div class="pipe-step ps-anim">
+        <div class="pipe-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3v4M5 8l2.5 2M19 8l-2.5 2" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round"/><path d="M6 14c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round"/><path d="M4 18c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="14" x2="15" y2="11" stroke="#D97706" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <span class="pipe-label">Weather data</span>
       </div>
-
-      <div class="pipeline-arrow" style="font-size:24px; padding:0 10px;">→</div>
-
-      <!-- Output -->
-      <div class="pipeline-step alert-step">
-        <div class="pipeline-icon">🔴</div>
-        <h4>Early warning</h4>
-        <p>2–4 weeks before visible damage</p>
+      <div class="pipe-arrow ps-anim">
+        <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M0 6h18M14 1l5 5-5 5" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="pipe-step ps-anim">
+        <div class="pipe-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#2D6A4F" stroke-width="1.5"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <span class="pipe-label">Citizen reports</span>
+      </div>
+      <div class="pipe-arrow pipe-arrow-big ps-anim">
+        <svg width="28" height="14" viewBox="0 0 28 14" fill="none"><path d="M0 7h24M20 1l6 6-6 6" stroke="#1B4332" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="pipe-step pipe-ai ps-anim">
+        <div class="pipe-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3" stroke="#fff" stroke-width="1.5"/><circle cx="6" cy="16" r="2.5" stroke="#fff" stroke-width="1.2"/><circle cx="18" cy="16" r="2.5" stroke="#fff" stroke-width="1.2"/><line x1="10.5" y1="10" x2="7.5" y2="14" stroke="#fff" stroke-width="1.2"/><line x1="13.5" y1="10" x2="16.5" y2="14" stroke="#fff" stroke-width="1.2"/><line x1="8.5" y1="16" x2="15.5" y2="16" stroke="#fff" stroke-width="1.2"/></svg>
+        </div>
+        <span class="pipe-label">TerraSense AI</span>
+      </div>
+      <div class="pipe-arrow ps-anim">
+        <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M0 6h18M14 1l5 5-5 5" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="pipe-step pipe-alert ps-anim">
+        <div class="pipe-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L2 20h20L12 3z" stroke="#DC2626" stroke-width="1.5" stroke-linejoin="round"/><line x1="12" y1="10" x2="12" y2="14" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#DC2626"/></svg>
+        </div>
+        <span class="pipe-label">Early warning</span>
       </div>
     </div>
+
+    <p class="pipeline-stat reveal">
+      TerraSense processed <strong>2.4M data points</strong> this week &mdash; generating
+      <strong>23 threat predictions</strong> with <strong>94.2% accuracy</strong>.
+    </p>
   </div>
 </section>
 
 <!-- ════════════════════════════════════════════
-     CTA SECTION
+     SOCIAL PROOF
 ════════════════════════════════════════════ -->
-<section class="cta-section" id="contact">
-  <div style="position:relative; z-index:1;">
-    <p class="section-label" style="color:rgba(255,255,255,.5); margin-bottom:16px;">Live Demo</p>
-    <h2>Ready to protect Thuringia's forests?</h2>
-    <p>Explore the live monitoring dashboard — no login, no installation.</p>
-    <a href="dashboard.html" class="btn btn-primary">
-      Open Dashboard →
-    </a>
+<section class="section proof-section">
+  <div class="section-inner">
+    <p class="proof-headline reveal">Built on proven science and open data</p>
+
+    <div class="proof-logos reveal">
+      <div class="proof-logo">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="#9CA3AF" stroke-width="1.5"/><circle cx="10" cy="10" r="3" stroke="#9CA3AF" stroke-width="1.2"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3" stroke="#9CA3AF" stroke-width="1" stroke-linecap="round"/></svg>
+        Copernicus Programme
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-logo">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3L2 17h16L10 3z" stroke="#9CA3AF" stroke-width="1.5" stroke-linejoin="round"/><line x1="10" y1="9" x2="10" y2="12" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.5" r=".8" fill="#9CA3AF"/></svg>
+        EFFIS
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-logo">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="7" width="14" height="9" rx="2" stroke="#9CA3AF" stroke-width="1.5"/><path d="M10 2v3M7 3.5L10 5l3-1.5" stroke="#9CA3AF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        LoRaWAN Open Standard
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-logo">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" stroke="#9CA3AF" stroke-width="1.5"/><path d="M7 10h6M10 7v6" stroke="#9CA3AF" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Bauhaus-Universit&auml;t Weimar
+      </div>
+    </div>
+
+    <blockquote class="proof-quote reveal">
+      <p>
+        &ldquo;Forest information in the EU is highly fragmented &mdash; each Member State
+        developed its own monitoring approaches.&rdquo;
+      </p>
+      <cite>&mdash; European Environment Agency, 2025</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CTA
+════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="cta-inner">
+    <h2>Ready to see what's happening in<br>Thuringia's forests?</h2>
+    <p>
+      Explore the live monitoring dashboard &mdash; no login, no installation, no API keys.
+    </p>
+    <a href="dashboard.html" class="btn btn-cta">Open Dashboard &rarr;</a>
+    <a href="pricing.html" class="cta-sub-link">or view our pricing plans &rarr;</a>
   </div>
 </section>
 
 <!-- ════════════════════════════════════════════
      FOOTER
 ════════════════════════════════════════════ -->
-<footer class="footer">
-  <p>
-    TerraSense © 2026 &nbsp;|&nbsp;
-    <a href="https://www.uni-weimar.de" target="_blank" rel="noopener">Bauhaus-Universität Weimar</a>
-    &nbsp;|&nbsp; Smart Forest Monitoring Challenge
-  </p>
-  <p style="margin-top:5px; font-size:11px; color:rgba(255,255,255,.25);">
-    All data is simulated for demonstration purposes. No real forests were harmed in the making of this dashboard.
-  </p>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="14" fill="#2D6A4F"/>
+          <path d="M14 6 C14 6, 8 11, 8 16 C8 19.3 10.7 22 14 22 C17.3 22 20 19.3 20 16 C20 11 14 6 14 6 Z" fill="#52B788"/>
+          <path d="M14 10 C14 10, 10 13.5 10 16.5 C10 18.4 11.8 20 14 20" fill="#2D6A4F" opacity=".6"/>
+        </svg>
+        TerraSense
+      </div>
+      <p class="footer-tagline">AI-powered forest intelligence for Europe</p>
+      <p class="footer-copy">&copy; 2026 TerraSense</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="analytics.html">Analytics</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="#">Documentation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#">Research Paper</a></li>
+        <li><a href="https://www.uni-weimar.de" target="_blank" rel="noopener">Bauhaus-Universit&auml;t Weimar</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    All data shown is simulated for demonstration purposes. Built for the Smart Forest Monitoring Challenge.
+  </div>
 </footer>
 
+<!-- ════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════ -->
 <script>
+(function() {
   // ── Nav scroll effect ──
-  const nav = document.getElementById('main-nav');
-  window.addEventListener('scroll', () => {
+  var nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', function() {
     nav.classList.toggle('scrolled', window.scrollY > 20);
   });
 
   // ── Scroll reveal ──
-  const revealEls = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+  var revealEls = document.querySelectorAll('.reveal');
+  var revealObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+        revealObs.unobserve(entry.target);
       }
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(function(el) { revealObs.observe(el); });
 
-  revealEls.forEach(el => observer.observe(el));
+  // ── Stats counter animation ──
+  var statsAnimated = false;
+  var statsObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !statsAnimated) {
+        statsAnimated = true;
+        document.querySelectorAll('.stat-number[data-target]').forEach(function(el) {
+          animateCounter(el);
+        });
+        statsObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  var statsBar = document.getElementById('stats-bar');
+  if (statsBar) statsObs.observe(statsBar);
+
+  function animateCounter(el) {
+    var raw = el.getAttribute('data-target');
+    var prefix = el.getAttribute('data-prefix') || '';
+    var suffix = el.getAttribute('data-suffix') || '';
+    var target = parseFloat(raw);
+    var isFloat = raw.indexOf('.') !== -1;
+    var duration = 2200;
+    var start = performance.now();
+
+    function update(now) {
+      var elapsed = now - start;
+      var progress = Math.min(elapsed / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = target * eased;
+
+      if (isFloat) {
+        el.textContent = prefix + current.toFixed(1) + suffix;
+      } else if (target >= 10000) {
+        el.textContent = prefix + Math.round(current).toLocaleString('en-US') + suffix;
+      } else {
+        el.textContent = prefix + Math.round(current) + suffix;
+      }
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  // ── Pipeline staggered animation ──
+  var pipelineAnimated = false;
+  var pipeObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !pipelineAnimated) {
+        pipelineAnimated = true;
+        var items = entry.target.querySelectorAll('.ps-anim');
+        items.forEach(function(item, i) {
+          setTimeout(function() {
+            item.classList.add('visible');
+          }, i * 120);
+        });
+        pipeObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  var pipeline = document.getElementById('pipeline');
+  if (pipeline) pipeObs.observe(pipeline);
+})();
 </script>
 
 </body>

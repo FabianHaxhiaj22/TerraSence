@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — TerraSense</title>
+  <meta name="description" content="Get in touch with the TerraSense team. Whether you're a forestry agency, researcher, or partner — we'd love to hear from you." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <circle cx="14" cy="14" r="14" fill="#1B4332"/>
+      <path d="M14 6 C14 6, 8 11, 8 16 C8 19.3 10.7 22 14 22 C17.3 22 20 19.3 20 16 C20 11 14 6 14 6 Z" fill="#52B788"/>
+      <path d="M14 10 C14 10, 10 13.5 10 16.5 C10 18.4 11.8 20 14 20" fill="#2D6A4F"/>
+      <line x1="14" y1="20" x2="14" y2="24" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    TerraSense
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html#platform">Platform</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" style="color:var(--color-primary);">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="dashboard.html" class="btn btn-primary btn-nav">Open Dashboard &rarr;</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <h1>Let's talk about your forests</h1>
+  <p>Whether you're a forestry agency, researcher, or potential partner &mdash; we'd love to hear from you.</p>
+</section>
+
+<!-- CONTACT FORM + SIDEBAR -->
+<div class="contact-layout">
+  <form class="contact-form" onsubmit="event.preventDefault();this.querySelector('.btn-primary').textContent='Message Sent!';this.querySelector('.btn-primary').style.background='#16A34A';">
+    <div class="form-group">
+      <label for="contact-name">Name</label>
+      <input type="text" id="contact-name" placeholder="Your full name" />
+    </div>
+    <div class="form-group">
+      <label for="contact-email">Email</label>
+      <input type="email" id="contact-email" placeholder="you@organization.eu" />
+    </div>
+    <div class="form-group">
+      <label for="contact-org">Organization</label>
+      <input type="text" id="contact-org" placeholder="Your organization or institution" />
+    </div>
+    <div class="form-group">
+      <label for="contact-role">Role</label>
+      <select id="contact-role">
+        <option value="" disabled selected>Select your role</option>
+        <option>Government Agency</option>
+        <option>Research</option>
+        <option>Private Forest Owner</option>
+        <option>Insurance</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="contact-message">Message</label>
+      <textarea id="contact-message" placeholder="Tell us about your monitoring needs, region of interest, or partnership idea..."></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:13px 28px;">Send Message</button>
+  </form>
+
+  <div class="contact-sidebar">
+    <div class="contact-info-item">
+      <h4>Email</h4>
+      <p><a href="mailto:hello@terrasense.eu">hello@terrasense.eu</a></p>
+    </div>
+    <div class="contact-info-item">
+      <h4>Location</h4>
+      <p>Weimar, Thuringia, Germany</p>
+    </div>
+    <div class="contact-info-item">
+      <h4>GitHub</h4>
+      <p><a href="https://github.com/FabianHaxhiaj/TerraSence" target="_blank" rel="noopener">github.com/FabianHaxhiaj/TerraSence</a></p>
+    </div>
+    <div class="contact-info-item">
+      <h4>University</h4>
+      <p><a href="https://www.uni-weimar.de" target="_blank" rel="noopener">Bauhaus-Universit&auml;t Weimar</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="14" fill="#2D6A4F"/>
+          <path d="M14 6 C14 6, 8 11, 8 16 C8 19.3 10.7 22 14 22 C17.3 22 20 19.3 20 16 C20 11 14 6 14 6 Z" fill="#52B788"/>
+          <path d="M14 10 C14 10, 10 13.5 10 16.5 C10 18.4 11.8 20 14 20" fill="#2D6A4F" opacity=".6"/>
+        </svg>
+        TerraSense
+      </div>
+      <p class="footer-tagline">AI-powered forest intelligence for Europe</p>
+      <p class="footer-copy">&copy; 2026 TerraSense</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="analytics.html">Analytics</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="#">Documentation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#">Research Paper</a></li>
+        <li><a href="https://www.uni-weimar.de" target="_blank" rel="noopener">Bauhaus-Universit&auml;t Weimar</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    All data shown is simulated for demonstration purposes. Built for the Smart Forest Monitoring Challenge.
+  </div>
+</footer>
+
+<script>
+  var nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', function() {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+</script>
+
+</body>
+</html>
