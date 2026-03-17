@@ -1,0 +1,44 @@
+# TerraSense
+
+**Forest Intelligence Platform — Bark Beetle Risk Monitoring for Thuringia, Germany**
+
+Built for the Bauhaus-Universität Weimar Smart Forest Monitoring Challenge.
+
+## Quick Start
+
+Open `index.html` in any modern browser. No server, no build step, no API keys required.
+
+## Pages
+
+- **`index.html`** — Landing page explaining the product and problem
+- **`dashboard.html`** — Interactive monitoring dashboard with live map, alerts, and AI predictions
+
+## Features
+
+- Interactive Leaflet.js map centered on Thuringia with:
+  - Forest health (NDVI) polygon overlays
+  - Bark beetle risk zones (color-coded by severity)
+  - Simulated IoT sensor markers (Dryad sensors + weather stations)
+  - Citizen science report pins
+  - Layer toggle controls
+- Live alert feed with simulated real-time updates
+- AI risk prediction panel (14-day outlook per forest sector)
+- Citizen report cards with verification status
+- Data source connection status panel
+
+## Data Sources (Simulated)
+
+All data is simulated for demo purposes but based on realistic coordinates and conditions for Thuringia:
+- Copernicus Sentinel-2 NDVI readings
+- Dryad IoT forest sensor network
+- EFFIS fire danger index
+- DWD weather station data
+- Citizen observation reports
+
+## Tech Stack
+
+Vanilla HTML · CSS (Grid + Flexbox) · JavaScript · Leaflet.js (CDN) · Google Fonts
+
+---
+
+*TerraSense © 2026 | Bauhaus-Universität Weimar | Smart Forest Monitoring Challenge*

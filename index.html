@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TerraSense — Forest Intelligence Platform</title>
+  <meta name="description" content="TerraSense monitors bark beetle risk and forest health in Thuringian forests using satellite imagery, IoT sensors, and AI prediction." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════ -->
+<nav class="nav" id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="14" cy="14" r="14" fill="#1B4332"/>
+      <path d="M14 6 C14 6, 8 11, 8 16 C8 19.3 10.7 22 14 22 C17.3 22 20 19.3 20 16 C20 11 14 6 14 6 Z" fill="#52B788"/>
+      <path d="M14 10 C14 10, 10 13.5 10 16.5 C10 18.4 11.8 20 14 20" fill="#2D6A4F"/>
+      <line x1="14" y1="20" x2="14" y2="24" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    TerraSense
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#platform">Platform</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    <a href="dashboard.html" class="btn btn-primary">Open Dashboard →</a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section class="hero" id="platform">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="live-dot"></span>
+        🌍 Monitoring Thuringian forests in real-time
+      </div>
+
+      <h1 class="hero-title">
+        Sense what's coming.<br>
+        <em>Protect what matters.</em>
+      </h1>
+
+      <p class="hero-subtitle">
+        TerraSense connects satellite imagery, ground sensors, and citizen observations
+        into one AI-powered platform that predicts forest threats weeks before visible damage.
+      </p>
+
+      <div class="hero-actions">
+        <a href="dashboard.html" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor" opacity=".7"/>
+            <rect x="9" y="1" width="6" height="6" rx="1" fill="currentColor"/>
+            <rect x="1" y="9" width="6" height="6" rx="1" fill="currentColor"/>
+            <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" opacity=".7"/>
+          </svg>
+          Open Dashboard
+        </a>
+        <a href="#how-it-works" class="btn btn-outline">Read Research</a>
+      </div>
+    </div>
+
+    <!-- Dashboard mockup preview -->
+    <div class="hero-visual">
+      <div class="dashboard-mockup">
+        <div class="mockup-bar">
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+          <span class="mockup-title">TerraSense — Dashboard</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-sidebar">
+            <div class="mockup-nav-item active"></div>
+            <div class="mockup-nav-item"></div>
+            <div class="mockup-nav-item"></div>
+            <div class="mockup-nav-item"></div>
+            <div class="mockup-nav-item"></div>
+            <div class="mockup-nav-item"></div>
+          </div>
+          <div class="mockup-map-area">
+            <div class="mockup-map-bg"></div>
+            <!-- Fake forest polygons -->
+            <div class="mockup-polygon" style="background:#2D6A4F; top:15%; left:8%; width:28%; height:22%; border-radius:4px; opacity:.65;"></div>
+            <div class="mockup-polygon" style="background:#95D5B2; top:35%; left:5%; width:35%; height:18%; border-radius:4px; opacity:.65;"></div>
+            <div class="mockup-polygon" style="background:#DC2626; top:55%; left:10%; width:30%; height:20%; border-radius:4px; opacity:.65;"></div>
+            <div class="mockup-polygon" style="background:#D97706; top:30%; left:44%; width:22%; height:26%; border-radius:4px; opacity:.65;"></div>
+            <div class="mockup-polygon" style="background:#95D5B2; top:12%; left:48%; width:25%; height:20%; border-radius:4px; opacity:.65;"></div>
+            <!-- Risk zone circles -->
+            <div style="position:absolute; top:60%; left:18%; width:40px; height:40px; border-radius:50%; background:rgba(220,38,38,.25); border:1.5px solid rgba(220,38,38,.6);"></div>
+            <div style="position:absolute; top:22%; left:52%; width:28px; height:28px; border-radius:50%; background:rgba(234,88,12,.2); border:1.5px solid rgba(234,88,12,.5);"></div>
+            <!-- Alert strip -->
+            <div class="mockup-alert-strip">
+              <div class="mockup-alert-row">
+                <div style="width:6px;height:6px;border-radius:50%;background:#DC2626;flex-shrink:0;"></div>
+                CRITICAL: Bark beetle outbreak — TH Forest South
+              </div>
+              <div class="mockup-alert-row">
+                <div style="width:6px;height:6px;border-radius:50%;background:#D97706;flex-shrink:0;"></div>
+                WARNING: NDVI drop detected — Hainich area
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     STATS BAR
+════════════════════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <span class="stat-number">1M+</span>
+      <span class="stat-label">hectares burned in Europe 2025</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number">€4.1B</span>
+      <span class="stat-label">wildfire damage across EU</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number">150M m³</span>
+      <span class="stat-label">timber lost to bark beetles</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number">27%</span>
+      <span class="stat-label">decline in EU carbon sink capacity</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PROBLEM SECTION
+════════════════════════════════════════════ -->
+<section class="section problem-section" id="about">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">The Problem</p>
+      <h2 class="section-title">Europe's forests are in crisis — and monitoring is broken</h2>
+      <p class="section-subtitle">
+        From the Thuringian highlands to the Black Forest, bark beetles have killed more timber
+        than any wildfire in the past decade. Yet our monitoring systems remain fragmented and slow.
+      </p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-card reveal">
+        <div class="problem-icon">🔥</div>
+        <h3>Fragmented data</h3>
+        <p>
+          Each country uses different monitoring systems with incompatible formats.
+          Forest managers juggle 4–6 separate dashboards — none talking to each other.
+        </p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">⏱️</div>
+        <h3>Too slow</h3>
+        <p>
+          Germany's national forest inventory runs on a 10-year cycle. By the time
+          bark beetle damage is officially recorded, entire stands have been lost.
+        </p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">📡</div>
+        <h3>Blind spots</h3>
+        <p>
+          95% of forest land has zero ground-level sensors. Threats emerge and spread
+          invisibly — until the satellite imagery finally confirms what's already dead.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SOLUTION SECTION
+════════════════════════════════════════════ -->
+<section class="section" style="background:white;">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Our Approach</p>
+      <h2 class="section-title">Three layers. One platform.</h2>
+      <p class="section-subtitle">
+        TerraSense unifies disparate data streams into a single intelligence platform,
+        giving forest managers the early warning they've never had before.
+      </p>
+    </div>
+
+    <div class="solution-grid">
+      <div class="solution-card reveal">
+        <span class="solution-icon">🛰️</span>
+        <h3>Data Aggregation</h3>
+        <p>
+          Copernicus satellites, Dryad IoT sensors, EFFIS fire data, and DWD weather
+          stations — all unified in real-time. One API. One platform. No tab-switching.
+        </p>
+      </div>
+      <div class="solution-card reveal">
+        <span class="solution-icon">🧠</span>
+        <h3>AI Prediction</h3>
+        <p>
+          Machine learning correlates signals across sources — NDVI decline, soil
+          temperature, drought index — to predict bark beetle outbreaks 2–4 weeks
+          before visible damage.
+        </p>
+      </div>
+      <div class="solution-card reveal">
+        <span class="solution-icon">📱</span>
+        <h3>Citizen Science</h3>
+        <p>
+          Turn Europe's 3M+ annual forest visitors into a distributed sensor network.
+          Photo-based reporting with instant AI verification and integration into
+          the live risk map.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     HOW IT WORKS
+════════════════════════════════════════════ -->
+<section class="section how-section" id="how-it-works">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">How it works</p>
+      <h2 class="section-title">From raw signal to early warning in minutes</h2>
+      <p class="section-subtitle">
+        TerraSense ingests data from multiple sources, fuses them with AI, and delivers
+        actionable alerts — before the damage is visible to the naked eye.
+      </p>
+    </div>
+
+    <div class="pipeline reveal">
+      <!-- Sources -->
+      <div class="pipeline-step">
+        <div class="pipeline-icon">🛰️</div>
+        <h4>Satellite data</h4>
+        <p>Copernicus NDVI every 5 days</p>
+      </div>
+      <div class="pipeline-arrow">+</div>
+      <div class="pipeline-step">
+        <div class="pipeline-icon">📡</div>
+        <h4>Sensor data</h4>
+        <p>Dryad IoT real-time streams</p>
+      </div>
+      <div class="pipeline-arrow">+</div>
+      <div class="pipeline-step">
+        <div class="pipeline-icon">🌡️</div>
+        <h4>Weather data</h4>
+        <p>DWD stations + forecasts</p>
+      </div>
+      <div class="pipeline-arrow">+</div>
+      <div class="pipeline-step">
+        <div class="pipeline-icon">👁️</div>
+        <h4>Citizen reports</h4>
+        <p>Photo-verified observations</p>
+      </div>
+
+      <div class="pipeline-arrow" style="font-size:24px; padding:0 10px;">→</div>
+
+      <!-- AI engine -->
+      <div class="pipeline-step ai-step">
+        <div class="pipeline-icon">🧠</div>
+        <h4>TerraSense AI</h4>
+        <p>Multi-signal fusion &amp; prediction</p>
+      </div>
+
+      <div class="pipeline-arrow" style="font-size:24px; padding:0 10px;">→</div>
+
+      <!-- Output -->
+      <div class="pipeline-step alert-step">
+        <div class="pipeline-icon">🔴</div>
+        <h4>Early warning</h4>
+        <p>2–4 weeks before visible damage</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CTA SECTION
+════════════════════════════════════════════ -->
+<section class="cta-section" id="contact">
+  <div style="position:relative; z-index:1;">
+    <p class="section-label" style="color:rgba(255,255,255,.5); margin-bottom:16px;">Live Demo</p>
+    <h2>Ready to protect Thuringia's forests?</h2>
+    <p>Explore the live monitoring dashboard — no login, no installation.</p>
+    <a href="dashboard.html" class="btn btn-primary">
+      Open Dashboard →
+    </a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="footer">
+  <p>
+    TerraSense © 2026 &nbsp;|&nbsp;
+    <a href="https://www.uni-weimar.de" target="_blank" rel="noopener">Bauhaus-Universität Weimar</a>
+    &nbsp;|&nbsp; Smart Forest Monitoring Challenge
+  </p>
+  <p style="margin-top:5px; font-size:11px; color:rgba(255,255,255,.25);">
+    All data is simulated for demonstration purposes. No real forests were harmed in the making of this dashboard.
+  </p>
+</footer>
+
+<script>
+  // ── Nav scroll effect ──
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ── Scroll reveal ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
