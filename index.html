@@ -119,13 +119,13 @@
               <div class="ms-dot" style="top:42%;left:66%;background:#3B82F6;"></div>
               <div class="ms-dot" style="top:28%;left:30%;background:#16A34A;"></div>
               <div class="ms-dot" style="top:68%;left:50%;background:#D97706;"></div>
-              <!-- Risk zone -->
+              <!-- Risk zones -->
               <div style="position:absolute;top:48%;left:12%;width:46px;height:46px;border-radius:50%;background:rgba(220,38,38,.12);border:1.5px solid rgba(220,38,38,.4);"></div>
               <div style="position:absolute;top:20%;left:48%;width:30px;height:30px;border-radius:50%;background:rgba(217,119,6,.1);border:1.5px solid rgba(217,119,6,.35);"></div>
             </div>
             <div class="mockup-panel">
               <div class="mp-alert">
-                <div class="mp-dot" style="background:#DC2626;"></div>
+                <div class="mp-dot" style="background:#DC2626;animation:pulse-dot 2s infinite;"></div>
                 <span>CRITICAL &mdash; Bark beetle Ilmenau</span>
               </div>
               <div class="mp-alert">
@@ -154,9 +154,6 @@
   </div>
 </section>
 
-<!-- section transition: hero → stats -->
-<div class="section-transition" style="background:linear-gradient(to bottom,#2D6A4F,#142820);"></div>
-
 <!-- ════════════════════════════════════════════
      STATS COUNTER
 ════════════════════════════════════════════ -->
@@ -180,9 +177,6 @@
     </div>
   </div>
 </section>
-
-<!-- section transition: stats → problem -->
-<div class="section-transition" style="background:linear-gradient(to bottom,#142820,#0F2419);"></div>
 
 <!-- ════════════════════════════════════════════
      PROBLEM SECTION
@@ -253,9 +247,6 @@
     </div>
   </div>
 </section>
-
-<!-- section transition: problem → solution -->
-<div class="section-transition" style="background:linear-gradient(to bottom,#0F2419,#142820);"></div>
 
 <!-- ════════════════════════════════════════════
      SOLUTION SECTION
@@ -333,9 +324,6 @@
   </div>
 </section>
 
-<!-- section transition: solution → pipeline -->
-<div class="section-transition" style="background:linear-gradient(to bottom,#142820,#0D1F15);"></div>
-
 <!-- ════════════════════════════════════════════
      HOW IT WORKS
 ════════════════════════════════════════════ -->
@@ -349,52 +337,42 @@
     <div class="pipeline" id="pipeline">
       <div class="pipe-step ps-anim">
         <div class="pipe-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#2D6A4F" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="#2D6A4F" stroke-width="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#74C69D" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="#74C69D" stroke-width="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#74C69D" stroke-width="1.5" stroke-linecap="round"/></svg>
         </div>
         <span class="pipe-label">Satellite data</span>
       </div>
-      <div class="pipe-arrow ps-anim">
-        <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M0 6h18M14 1l5 5-5 5" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
+      <div class="pipe-arrow ps-anim"></div>
       <div class="pipe-step ps-anim">
         <div class="pipe-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="8" width="14" height="10" rx="2" stroke="#2D6A4F" stroke-width="1.5"/><path d="M12 2v4M8 4l4 2 4-2" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="14" r="1" fill="#16A34A"/><circle cx="15" cy="13" r="1" fill="#16A34A"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="8" width="14" height="10" rx="2" stroke="#74C69D" stroke-width="1.5"/><path d="M12 2v4M8 4l4 2 4-2" stroke="#74C69D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="14" r="1" fill="#16A34A"/><circle cx="15" cy="13" r="1" fill="#16A34A"/></svg>
         </div>
         <span class="pipe-label">Ground sensors</span>
       </div>
-      <div class="pipe-arrow ps-anim">
-        <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M0 6h18M14 1l5 5-5 5" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
+      <div class="pipe-arrow ps-anim"></div>
       <div class="pipe-step ps-anim">
         <div class="pipe-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3v4M5 8l2.5 2M19 8l-2.5 2" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round"/><path d="M6 14c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round"/><path d="M4 18c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="14" x2="15" y2="11" stroke="#D97706" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3v4M5 8l2.5 2M19 8l-2.5 2" stroke="#74C69D" stroke-width="1.5" stroke-linecap="round"/><path d="M6 14c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#74C69D" stroke-width="1.5" stroke-linecap="round"/><path d="M4 18c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#74C69D" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="14" x2="15" y2="11" stroke="#D97706" stroke-width="1.5" stroke-linecap="round"/></svg>
         </div>
         <span class="pipe-label">Weather data</span>
       </div>
-      <div class="pipe-arrow ps-anim">
-        <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M0 6h18M14 1l5 5-5 5" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
+      <div class="pipe-arrow ps-anim"></div>
       <div class="pipe-step ps-anim">
         <div class="pipe-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#2D6A4F" stroke-width="1.5"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#74C69D" stroke-width="1.5"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#74C69D" stroke-width="1.5" stroke-linecap="round"/></svg>
         </div>
         <span class="pipe-label">Citizen reports</span>
       </div>
-      <div class="pipe-arrow pipe-arrow-big ps-anim">
-        <svg width="28" height="14" viewBox="0 0 28 14" fill="none"><path d="M0 7h24M20 1l6 6-6 6" stroke="#1B4332" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
+      <div class="pipe-arrow pipe-arrow-big ps-anim"></div>
       <div class="pipe-step pipe-ai ps-anim">
         <div class="pipe-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3" stroke="#fff" stroke-width="1.5"/><circle cx="6" cy="16" r="2.5" stroke="#fff" stroke-width="1.2"/><circle cx="18" cy="16" r="2.5" stroke="#fff" stroke-width="1.2"/><line x1="10.5" y1="10" x2="7.5" y2="14" stroke="#fff" stroke-width="1.2"/><line x1="13.5" y1="10" x2="16.5" y2="14" stroke="#fff" stroke-width="1.2"/><line x1="8.5" y1="16" x2="15.5" y2="16" stroke="#fff" stroke-width="1.2"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3" stroke="#0B1A0F" stroke-width="1.5"/><circle cx="6" cy="16" r="2.5" stroke="#0B1A0F" stroke-width="1.2"/><circle cx="18" cy="16" r="2.5" stroke="#0B1A0F" stroke-width="1.2"/><line x1="10.5" y1="10" x2="7.5" y2="14" stroke="#0B1A0F" stroke-width="1.2"/><line x1="13.5" y1="10" x2="16.5" y2="14" stroke="#0B1A0F" stroke-width="1.2"/><line x1="8.5" y1="16" x2="15.5" y2="16" stroke="#0B1A0F" stroke-width="1.2"/></svg>
         </div>
         <span class="pipe-label">TerraSense AI</span>
       </div>
-      <div class="pipe-arrow ps-anim">
-        <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M0 6h18M14 1l5 5-5 5" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
+      <div class="pipe-arrow ps-anim"></div>
       <div class="pipe-step pipe-alert ps-anim">
         <div class="pipe-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L2 20h20L12 3z" stroke="#DC2626" stroke-width="1.5" stroke-linejoin="round"/><line x1="12" y1="10" x2="12" y2="14" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#DC2626"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L2 20h20L12 3z" stroke="#FCA5A5" stroke-width="1.5" stroke-linejoin="round"/><line x1="12" y1="10" x2="12" y2="14" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#FCA5A5"/></svg>
         </div>
         <span class="pipe-label">Early warning</span>
       </div>
@@ -407,9 +385,6 @@
   </div>
 </section>
 
-<!-- section transition: pipeline → proof -->
-<div class="section-transition" style="background:linear-gradient(to bottom,#0D1F15,#1A3A2A);"></div>
-
 <!-- ════════════════════════════════════════════
      SOCIAL PROOF
 ════════════════════════════════════════════ -->
@@ -419,22 +394,22 @@
 
     <div class="proof-logos reveal">
       <div class="proof-logo">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="#9CA3AF" stroke-width="1.5"/><circle cx="10" cy="10" r="3" stroke="#9CA3AF" stroke-width="1.2"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3" stroke="#9CA3AF" stroke-width="1" stroke-linecap="round"/></svg>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><circle cx="10" cy="10" r="3" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3" stroke="rgba(255,255,255,0.28)" stroke-width="1" stroke-linecap="round"/></svg>
         Copernicus Programme
       </div>
       <div class="proof-divider"></div>
       <div class="proof-logo">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3L2 17h16L10 3z" stroke="#9CA3AF" stroke-width="1.5" stroke-linejoin="round"/><line x1="10" y1="9" x2="10" y2="12" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.5" r=".8" fill="#9CA3AF"/></svg>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3L2 17h16L10 3z" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-linejoin="round"/><line x1="10" y1="9" x2="10" y2="12" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.5" r=".8" fill="rgba(255,255,255,0.28)"/></svg>
         EFFIS
       </div>
       <div class="proof-divider"></div>
       <div class="proof-logo">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="7" width="14" height="9" rx="2" stroke="#9CA3AF" stroke-width="1.5"/><path d="M10 2v3M7 3.5L10 5l3-1.5" stroke="#9CA3AF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="7" width="14" height="9" rx="2" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><path d="M10 2v3M7 3.5L10 5l3-1.5" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         LoRaWAN Open Standard
       </div>
       <div class="proof-divider"></div>
       <div class="proof-logo">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" stroke="#9CA3AF" stroke-width="1.5"/><path d="M7 10h6M10 7v6" stroke="#9CA3AF" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><path d="M7 10h6M10 7v6" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-linecap="round"/></svg>
         Bauhaus-Universit&auml;t Weimar
       </div>
     </div>
@@ -449,14 +424,18 @@
   </div>
 </section>
 
-<!-- section transition: proof → CTA -->
-<div class="section-transition" style="background:linear-gradient(to bottom,#1A3A2A,#2D6A4F);"></div>
-
 <!-- ════════════════════════════════════════════
      CTA
 ════════════════════════════════════════════ -->
 <section class="cta-section">
   <div class="cta-glow" aria-hidden="true"></div>
+  <div class="cta-particles" aria-hidden="true">
+    <span style="left:8%;animation-duration:9s;animation-delay:0s;"></span>
+    <span style="left:25%;animation-duration:12s;animation-delay:2s;"></span>
+    <span style="left:50%;animation-duration:10s;animation-delay:1s;"></span>
+    <span style="left:72%;animation-duration:14s;animation-delay:3s;"></span>
+    <span style="left:90%;animation-duration:11s;animation-delay:0.5s;"></span>
+  </div>
   <div class="cta-inner">
     <h2>Ready to see what's happening in<br>Thuringia's forests?</h2>
     <p>
@@ -466,9 +445,6 @@
     <a href="pricing.html" class="cta-sub-link">or view our pricing plans &rarr;</a>
   </div>
 </section>
-
-<!-- section transition: CTA → footer -->
-<div class="section-transition" style="background:linear-gradient(to bottom,#1B4332,#060D08);"></div>
 
 <!-- ════════════════════════════════════════════
      FOOTER
@@ -526,7 +502,7 @@
         revealObs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
   revealEls.forEach(function(el) { revealObs.observe(el); });
 
   var statsAnimated = false;
@@ -574,7 +550,7 @@
         pipelineAnimated = true;
         var items = entry.target.querySelectorAll('.ps-anim');
         items.forEach(function(item, i) {
-          setTimeout(function() { item.classList.add('visible'); }, i * 150);
+          setTimeout(function() { item.classList.add('visible'); }, i * 120);
         });
         pipeObs.unobserve(entry.target);
       }

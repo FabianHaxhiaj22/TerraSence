@@ -38,27 +38,21 @@
   <p>TerraSense was born from a simple observation: billions of euros of monitoring hardware exists across Europe, but none of it communicates.</p>
 </section>
 
-<!-- section transition: hero → story -->
-<div class="section-transition" style="background:linear-gradient(to bottom,#2D6A4F,#0F2419);"></div>
-
 <!-- OUR STORY -->
 <div class="about-story">
-  <p>
+  <p class="reveal">
     We're a team from Bauhaus-Universit&auml;t Weimar, based in Thuringia &mdash; the epicenter of Germany's bark beetle crisis. We watched 6 million cubic meters of timber destroyed in our own state in 2023 while forest managers checked 4 separate dashboards and still missed the warning signs.
   </p>
-  <p class="highlight">
+  <p class="highlight reveal">
     &ldquo;TerraSense is our answer: stop building more sensors, start connecting the ones that already exist.&rdquo;
   </p>
-  <p>
+  <p class="reveal">
     Our platform aggregates data from Copernicus satellites, Dryad IoT sensors, EFFIS fire indices, DWD weather stations, and citizen observations into a single AI-powered intelligence layer. Instead of adding more hardware, we extract more insight from what's already deployed.
   </p>
-  <p>
+  <p class="reveal">
     The result: forest threat predictions 2&ndash;4 weeks before visible damage, with 94.2% accuracy across our pilot region in Thuringia. For the first time, forest managers can act on predictions instead of reacting to damage.
   </p>
 </div>
-
-<!-- section transition: story → team -->
-<div class="section-transition" style="background:linear-gradient(to bottom,#0F2419,#142820);"></div>
 
 <!-- TEAM -->
 <section class="team-section">
@@ -82,43 +76,40 @@
   </div>
 </section>
 
-<!-- section transition: team → partners -->
-<div class="section-transition" style="background:linear-gradient(to bottom,#142820,#1A3A2A);"></div>
-
 <!-- PARTNERS -->
 <section class="partners-section">
   <h3>Supported by</h3>
   <div class="partner-list">
-    <div class="partner-item">
+    <div class="partner-item reveal">
       <span class="partner-dot"></span>
       Bauhaus-Universit&auml;t Weimar
     </div>
-    <div class="partner-item">
+    <div class="partner-item reveal">
       <span class="partner-dot"></span>
-      EXIST Startup Programme
+      Dryad Networks &amp; OroraTech
     </div>
-    <div class="partner-item">
+    <div class="partner-item reveal">
       <span class="partner-dot"></span>
       Th&uuml;ringenForst (pilot partner)
     </div>
   </div>
 </section>
 
-<!-- section transition: partners → CTA -->
-<div class="section-transition" style="background:linear-gradient(to bottom,#1A3A2A,#2D6A4F);"></div>
-
 <!-- CTA -->
 <section class="cta-section">
   <div class="cta-glow" aria-hidden="true"></div>
+  <div class="cta-particles" aria-hidden="true">
+    <span style="left:10%;animation-duration:10s;animation-delay:0s;"></span>
+    <span style="left:35%;animation-duration:13s;animation-delay:2s;"></span>
+    <span style="left:60%;animation-duration:9s;animation-delay:1s;"></span>
+    <span style="left:82%;animation-duration:12s;animation-delay:3s;"></span>
+  </div>
   <div class="cta-inner">
     <h2>See our platform in action</h2>
     <p>Explore the live monitoring dashboard for Thuringia &mdash; no login required.</p>
     <a href="dashboard.html" class="btn btn-cta">Open Dashboard &rarr;</a>
   </div>
 </section>
-
-<!-- section transition: CTA → footer -->
-<div class="section-transition" style="background:linear-gradient(to bottom,#1B4332,#060D08);"></div>
 
 <!-- FOOTER -->
 <footer class="site-footer">
@@ -172,7 +163,7 @@
         obs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   revealEls.forEach(function(el) { obs.observe(el); });
 </script>
 
