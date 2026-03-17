@@ -11,7 +11,7 @@
 <body>
 
 <!-- NAV -->
-<nav class="nav" id="main-nav">
+<nav class="nav nav-dark" id="main-nav">
   <a href="index.html" class="nav-logo">
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
       <circle cx="14" cy="14" r="14" fill="#1B4332"/>
@@ -25,7 +25,7 @@
     <li><a href="index.html#platform">Platform</a></li>
     <li><a href="pricing.html">Pricing</a></li>
     <li><a href="about.html">About</a></li>
-    <li><a href="contact.html" style="color:var(--color-primary);">Contact</a></li>
+    <li><a href="contact.html" style="color:rgba(255,255,255,0.95);">Contact</a></li>
   </ul>
   <div class="nav-cta">
     <a href="dashboard.html" class="btn btn-primary btn-nav">Open Dashboard &rarr;</a>
@@ -38,58 +38,62 @@
   <p>Whether you're a forestry agency, researcher, or potential partner &mdash; we'd love to hear from you.</p>
 </section>
 
-<!-- CONTACT FORM + SIDEBAR -->
-<div class="contact-layout">
-  <form class="contact-form" onsubmit="event.preventDefault();this.querySelector('.btn-primary').textContent='Message Sent!';this.querySelector('.btn-primary').style.background='#16A34A';">
-    <div class="form-group">
-      <label for="contact-name">Name</label>
-      <input type="text" id="contact-name" placeholder="Your full name" />
+<!-- CONTACT -->
+<section class="contact-section">
+  <div class="contact-layout">
+    <div class="contact-card">
+      <form class="contact-form" onsubmit="event.preventDefault();var b=this.querySelector('.btn-submit');b.textContent='Message Sent!';b.style.background='#16A34A';">
+        <div class="form-group">
+          <label for="contact-name">Name</label>
+          <input type="text" id="contact-name" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="contact-email">Email</label>
+          <input type="email" id="contact-email" placeholder="you@organization.eu" />
+        </div>
+        <div class="form-group">
+          <label for="contact-org">Organization</label>
+          <input type="text" id="contact-org" placeholder="Your organization or institution" />
+        </div>
+        <div class="form-group">
+          <label for="contact-role">Role</label>
+          <select id="contact-role">
+            <option value="" disabled selected>Select your role</option>
+            <option>Government Agency</option>
+            <option>Research</option>
+            <option>Private Forest Owner</option>
+            <option>Insurance</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" placeholder="Tell us about your monitoring needs, region of interest, or partnership idea..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message</button>
+      </form>
     </div>
-    <div class="form-group">
-      <label for="contact-email">Email</label>
-      <input type="email" id="contact-email" placeholder="you@organization.eu" />
-    </div>
-    <div class="form-group">
-      <label for="contact-org">Organization</label>
-      <input type="text" id="contact-org" placeholder="Your organization or institution" />
-    </div>
-    <div class="form-group">
-      <label for="contact-role">Role</label>
-      <select id="contact-role">
-        <option value="" disabled selected>Select your role</option>
-        <option>Government Agency</option>
-        <option>Research</option>
-        <option>Private Forest Owner</option>
-        <option>Insurance</option>
-        <option>Other</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label for="contact-message">Message</label>
-      <textarea id="contact-message" placeholder="Tell us about your monitoring needs, region of interest, or partnership idea..."></textarea>
-    </div>
-    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:13px 28px;">Send Message</button>
-  </form>
 
-  <div class="contact-sidebar">
-    <div class="contact-info-item">
-      <h4>Email</h4>
-      <p><a href="mailto:hello@terrasense.eu">hello@terrasense.eu</a></p>
-    </div>
-    <div class="contact-info-item">
-      <h4>Location</h4>
-      <p>Weimar, Thuringia, Germany</p>
-    </div>
-    <div class="contact-info-item">
-      <h4>GitHub</h4>
-      <p><a href="https://github.com/FabianHaxhiaj/TerraSence" target="_blank" rel="noopener">github.com/FabianHaxhiaj/TerraSence</a></p>
-    </div>
-    <div class="contact-info-item">
-      <h4>University</h4>
-      <p><a href="https://www.uni-weimar.de" target="_blank" rel="noopener">Bauhaus-Universit&auml;t Weimar</a></p>
+    <div class="contact-sidebar">
+      <div class="contact-info-item">
+        <h4>Email</h4>
+        <p><a href="mailto:hello@terrasense.eu">hello@terrasense.eu</a></p>
+      </div>
+      <div class="contact-info-item">
+        <h4>Location</h4>
+        <p>Weimar, Thuringia, Germany</p>
+      </div>
+      <div class="contact-info-item">
+        <h4>GitHub</h4>
+        <p><a href="https://github.com/FabianHaxhiaj/TerraSence" target="_blank" rel="noopener">github.com/FabianHaxhiaj/TerraSence</a></p>
+      </div>
+      <div class="contact-info-item">
+        <h4>University</h4>
+        <p><a href="https://www.uni-weimar.de" target="_blank" rel="noopener">Bauhaus-Universit&auml;t Weimar</a></p>
+      </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- FOOTER -->
 <footer class="site-footer">

@@ -11,7 +11,7 @@
 <body>
 
 <!-- NAV -->
-<nav class="nav" id="main-nav">
+<nav class="nav nav-dark" id="main-nav">
   <a href="index.html" class="nav-logo">
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
       <circle cx="14" cy="14" r="14" fill="#1B4332"/>
@@ -23,7 +23,7 @@
   </a>
   <ul class="nav-links">
     <li><a href="index.html#platform">Platform</a></li>
-    <li><a href="pricing.html" style="color:var(--color-primary);">Pricing</a></li>
+    <li><a href="pricing.html" style="color:rgba(255,255,255,0.95);">Pricing</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
@@ -194,13 +194,10 @@
 </footer>
 
 <script>
-  // Nav scroll
   var nav = document.getElementById('main-nav');
   window.addEventListener('scroll', function() {
     nav.classList.toggle('scrolled', window.scrollY > 20);
   });
-
-  // FAQ accordion
   document.querySelectorAll('.faq-question').forEach(function(btn) {
     btn.addEventListener('click', function() {
       var item = this.parentElement;

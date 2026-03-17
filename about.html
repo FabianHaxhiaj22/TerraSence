@@ -11,7 +11,7 @@
 <body>
 
 <!-- NAV -->
-<nav class="nav" id="main-nav">
+<nav class="nav nav-dark" id="main-nav">
   <a href="index.html" class="nav-logo">
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
       <circle cx="14" cy="14" r="14" fill="#1B4332"/>
@@ -24,7 +24,7 @@
   <ul class="nav-links">
     <li><a href="index.html#platform">Platform</a></li>
     <li><a href="pricing.html">Pricing</a></li>
-    <li><a href="about.html" style="color:var(--color-primary);">About</a></li>
+    <li><a href="about.html" style="color:rgba(255,255,255,0.95);">About</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
   <div class="nav-cta">
@@ -64,19 +64,14 @@
       <p>Computer Science &amp; Media</p>
     </div>
     <div class="team-card reveal">
-      <div class="team-avatar" style="background:#2D6A4F;">LS</div>
-      <h4>Lena Schneider</h4>
+      <div class="team-avatar" style="background:#2D6A4F;">LC</div>
+      <h4>Lir Cahill</h4>
       <p>Environmental Engineering</p>
     </div>
     <div class="team-card reveal">
-      <div class="team-avatar" style="background:#52B788;color:#1B4332;">MK</div>
-      <h4>Maximilian Kr&uuml;ger</h4>
+      <div class="team-avatar" style="background:#52B788;color:#1B4332;">SG</div>
+      <h4>Sacha Golard&uuml;ger</h4>
       <p>Data Science</p>
-    </div>
-    <div class="team-card reveal">
-      <div class="team-avatar" style="background:#0D9488;">AW</div>
-      <h4>Anna Weber</h4>
-      <p>Business Development</p>
     </div>
   </div>
 </section>
@@ -150,7 +145,6 @@
 </footer>
 
 <script>
-  // Nav scroll + reveal
   var nav = document.getElementById('main-nav');
   window.addEventListener('scroll', function() {
     nav.classList.toggle('scrolled', window.scrollY > 20);

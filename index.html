@@ -13,7 +13,7 @@
 <!-- ════════════════════════════════════════════
      NAVIGATION
 ════════════════════════════════════════════ -->
-<nav class="nav" id="main-nav">
+<nav class="nav nav-dark" id="main-nav">
   <a href="#" class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
       <circle cx="14" cy="14" r="14" fill="#1B4332"/>
@@ -41,6 +41,17 @@
 ════════════════════════════════════════════ -->
 <section class="hero">
   <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-particles" aria-hidden="true">
+    <span style="left:7%;animation-duration:18s;animation-delay:0s;"></span>
+    <span style="left:18%;animation-duration:22s;animation-delay:3s;"></span>
+    <span style="left:32%;animation-duration:16s;animation-delay:1s;"></span>
+    <span style="left:48%;animation-duration:20s;animation-delay:5s;"></span>
+    <span style="left:62%;animation-duration:24s;animation-delay:2s;"></span>
+    <span style="left:76%;animation-duration:19s;animation-delay:4s;width:3px;height:3px;"></span>
+    <span style="left:87%;animation-duration:21s;animation-delay:1.5s;"></span>
+    <span style="left:94%;animation-duration:17s;animation-delay:6s;"></span>
+  </div>
+
   <div class="hero-inner">
     <div class="hero-content">
       <div class="hero-badge">
@@ -74,7 +85,7 @@
       </p>
     </div>
 
-    <!-- Dashboard preview mockup -->
+    <!-- Dashboard preview -->
     <div class="hero-visual">
       <div class="hero-mockup">
         <div class="mockup-chrome">
@@ -95,31 +106,33 @@
           </div>
           <div class="mockup-body">
             <div class="mockup-map">
-              <!-- Forest health polygons -->
-              <div class="mp" style="background:#52B788;top:8%;left:5%;width:32%;height:24%;opacity:.55;"></div>
-              <div class="mp" style="background:#95D5B2;top:28%;left:2%;width:38%;height:22%;opacity:.5;"></div>
-              <div class="mp" style="background:#DC2626;top:52%;left:8%;width:28%;height:24%;opacity:.4;border-radius:6px;"></div>
-              <div class="mp" style="background:#D97706;top:22%;left:42%;width:24%;height:28%;opacity:.45;"></div>
-              <div class="mp" style="background:#52B788;top:6%;left:50%;width:26%;height:22%;opacity:.5;"></div>
-              <div class="mp" style="background:#2D6A4F;top:48%;left:38%;width:30%;height:20%;opacity:.35;"></div>
+              <div class="mp" style="background:#52B788;top:6%;left:3%;width:34%;height:26%;opacity:.5;transform:rotate(-2deg);"></div>
+              <div class="mp" style="background:#95D5B2;top:28%;left:0;width:40%;height:20%;opacity:.45;transform:rotate(1deg);"></div>
+              <div class="mp" style="background:#DC2626;top:50%;left:6%;width:30%;height:26%;opacity:.35;transform:rotate(-3deg);border-radius:6px;"></div>
+              <div class="mp" style="background:#D97706;top:18%;left:40%;width:28%;height:30%;opacity:.4;transform:rotate(2deg);"></div>
+              <div class="mp" style="background:#52B788;top:4%;left:52%;width:24%;height:20%;opacity:.45;transform:rotate(-1deg);"></div>
+              <div class="mp" style="background:#2D6A4F;top:46%;left:36%;width:32%;height:22%;opacity:.3;transform:rotate(1.5deg);"></div>
               <!-- Sensor dots -->
-              <div class="ms-dot" style="top:18%;left:20%;background:#16A34A;"></div>
-              <div class="ms-dot" style="top:38%;left:55%;background:#16A34A;"></div>
-              <div class="ms-dot" style="top:62%;left:22%;background:#DC2626;animation:pulse-dot 2s infinite;"></div>
-              <div class="ms-dot" style="top:44%;left:68%;background:#3B82F6;"></div>
-              <!-- Risk circle -->
-              <div style="position:absolute;top:50%;left:14%;width:44px;height:44px;border-radius:50%;background:rgba(220,38,38,.12);border:1.5px solid rgba(220,38,38,.4);"></div>
+              <div class="ms-dot" style="top:16%;left:18%;background:#16A34A;"></div>
+              <div class="ms-dot" style="top:36%;left:52%;background:#16A34A;"></div>
+              <div class="ms-dot" style="top:58%;left:20%;background:#DC2626;animation:pulse-dot 2s infinite;"></div>
+              <div class="ms-dot" style="top:42%;left:66%;background:#3B82F6;"></div>
+              <div class="ms-dot" style="top:28%;left:30%;background:#16A34A;"></div>
+              <div class="ms-dot" style="top:68%;left:50%;background:#D97706;"></div>
+              <!-- Risk zone -->
+              <div style="position:absolute;top:48%;left:12%;width:46px;height:46px;border-radius:50%;background:rgba(220,38,38,.12);border:1.5px solid rgba(220,38,38,.4);"></div>
+              <div style="position:absolute;top:20%;left:48%;width:30px;height:30px;border-radius:50%;background:rgba(217,119,6,.1);border:1.5px solid rgba(217,119,6,.35);"></div>
             </div>
             <div class="mockup-panel">
-              <div class="mp-alert crit">
+              <div class="mp-alert">
                 <div class="mp-dot" style="background:#DC2626;"></div>
                 <span>CRITICAL &mdash; Bark beetle Ilmenau</span>
               </div>
-              <div class="mp-alert warn">
+              <div class="mp-alert">
                 <div class="mp-dot" style="background:#D97706;"></div>
                 <span>WARNING &mdash; NDVI drop Hainich</span>
               </div>
-              <div class="mp-alert ok">
+              <div class="mp-alert">
                 <div class="mp-dot" style="background:#16A34A;"></div>
                 <span>Sensor online &mdash; Station 7</span>
               </div>
@@ -477,18 +490,13 @@
   </div>
 </footer>
 
-<!-- ════════════════════════════════════════════
-     SCRIPTS
-════════════════════════════════════════════ -->
 <script>
 (function() {
-  // ── Nav scroll effect ──
   var nav = document.getElementById('main-nav');
   window.addEventListener('scroll', function() {
     nav.classList.toggle('scrolled', window.scrollY > 20);
   });
 
-  // ── Scroll reveal ──
   var revealEls = document.querySelectorAll('.reveal');
   var revealObs = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
@@ -500,15 +508,12 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   revealEls.forEach(function(el) { revealObs.observe(el); });
 
-  // ── Stats counter animation ──
   var statsAnimated = false;
   var statsObs = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
       if (entry.isIntersecting && !statsAnimated) {
         statsAnimated = true;
-        document.querySelectorAll('.stat-number[data-target]').forEach(function(el) {
-          animateCounter(el);
-        });
+        document.querySelectorAll('.stat-number[data-target]').forEach(animateCounter);
         statsObs.unobserve(entry.target);
       }
     });
@@ -524,13 +529,11 @@
     var isFloat = raw.indexOf('.') !== -1;
     var duration = 2200;
     var start = performance.now();
-
     function update(now) {
       var elapsed = now - start;
       var progress = Math.min(elapsed / duration, 1);
       var eased = 1 - Math.pow(1 - progress, 3);
       var current = target * eased;
-
       if (isFloat) {
         el.textContent = prefix + current.toFixed(1) + suffix;
       } else if (target >= 10000) {
@@ -543,7 +546,6 @@
     requestAnimationFrame(update);
   }
 
-  // ── Pipeline staggered animation ──
   var pipelineAnimated = false;
   var pipeObs = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
@@ -551,9 +553,7 @@
         pipelineAnimated = true;
         var items = entry.target.querySelectorAll('.ps-anim');
         items.forEach(function(item, i) {
-          setTimeout(function() {
-            item.classList.add('visible');
-          }, i * 120);
+          setTimeout(function() { item.classList.add('visible'); }, i * 150);
         });
         pipeObs.unobserve(entry.target);
       }
