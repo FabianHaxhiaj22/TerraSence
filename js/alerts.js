@@ -1,286 +1,230 @@
 /* =====================================================
    TerraSense — alerts.js
-   Alert feed rendering and live simulation
+   Renders: alert feed, citizen reports, data sources,
+   risk summary counters, topbar date. Simulates live updates.
    ===================================================== */
 
 (function () {
   'use strict';
 
-  const LEVEL_CONFIG = {
-    critical: { dot: '#DC2626', icon: '🔴', label: 'CRITICAL' },
-    warning:  { dot: '#D97706', icon: '🟡', label: 'WARNING'  },
-    info:     { dot: '#16A34A', icon: '🟢', label: 'INFO'     }
+  // ── Alert level config ──────────────────────────────
+  var LEVEL = {
+    critical: { dot: '#DC2626', icon: '🔴', css: '' },
+    warning:  { dot: '#D97706', icon: '🟠', css: '' },
+    info:     { dot: '#16A34A', icon: '🟢', css: '' }
   };
 
-  // ── Render the alerts panel ───────────────────────────
+  // ── Render alert feed ───────────────────────────────
   function renderAlerts(containerId) {
-    const container = document.getElementById(containerId);
+    var container = document.getElementById(containerId);
     if (!container) return;
 
-    const { ALERTS } = window.TerraData;
-
+    var alerts = window.TerraData.ALERTS;
     container.innerHTML = '';
-    ALERTS.forEach((alert, idx) => {
+
+    alerts.forEach(function (alert, idx) {
       container.appendChild(buildAlertEl(alert, idx));
     });
   }
 
   function buildAlertEl(alert, idx) {
-    const cfg = LEVEL_CONFIG[alert.level] || LEVEL_CONFIG.info;
-
-    const el = document.createElement('div');
+    var cfg = LEVEL[alert.level] || LEVEL.info;
+    var el  = document.createElement('div');
     el.className = 'alert-item';
     el.setAttribute('data-zone', alert.zone || '');
     el.setAttribute('data-alert-id', alert.id);
-    el.style.animationDelay = `${idx * 0.05}s`;
+    if (idx !== undefined) el.style.animationDelay = (idx * 0.04) + 's';
 
-    el.innerHTML = `
-      <div class="alert-dot-col">
-        <div class="dot" style="background:${cfg.dot};"></div>
-      </div>
-      <div class="alert-body">
-        <div class="alert-message">${cfg.icon} ${alert.message}</div>
-        <div class="alert-meta">
-          <span class="alert-time">${alert.time}</span>
-          ${alert.zone ? `<span>· Zone ${alert.zone}</span>` : ''}
-        </div>
-      </div>
-    `;
+    el.innerHTML =
+      '<div class="alert-dot-col" style="padding-top:3px;">' +
+        '<div style="width:9px;height:9px;border-radius:50%;background:' + cfg.dot + ';flex-shrink:0;"></div>' +
+      '</div>' +
+      '<div class="alert-body">' +
+        '<div class="alert-message">' + cfg.icon + ' ' + alert.title + '</div>' +
+        '<div style="font-size:11.5px;color:#6B7280;margin:3px 0 2px;line-height:1.45;">' + alert.detail + '</div>' +
+        '<div class="alert-meta">' +
+          '<span class="alert-time">' + alert.time + '</span>' +
+          (alert.zone ? '<span>· ' + alert.zone + '</span>' : '') +
+        '</div>' +
+      '</div>';
 
-    // Click → pan map to zone + highlight
+    // Click → pan map + highlight self
     el.addEventListener('click', function () {
       if (alert.zone) {
         window.panMapToZone && window.panMapToZone(alert.zone);
-        window.TerraMap && window.TerraMap.highlightZone(alert.zone);
+        window.TerraMap && window.TerraMap.highlightZone && window.TerraMap.highlightZone(alert.zone);
       }
-      // Highlight self, clear others
-      document.querySelectorAll('.alert-item').forEach(a => a.classList.remove('highlighted'));
-      this.classList.add('highlighted');
+      document.querySelectorAll('.alert-item').forEach(function (a) {
+        a.classList.remove('highlighted');
+      });
+      el.classList.add('highlighted');
     });
 
     return el;
   }
 
-  // ── Simulated "new alert" appearing after delay ───────
-  // Adds a fake new alert after 18 seconds to make dashboard feel live
-  function scheduleNewAlert() {
-    const fakeAlerts = [
+  // ── Simulated new alert injection (after 20s) ───────
+  function scheduleNewAlerts() {
+    var queue = [
       {
-        id: 'AL-NEW-001',
-        level: 'warning',
-        message: 'Pheromone trap count spike — sector TH-09 Rennsteig',
-        detail: 'Trap catch: 312 beetles/day. 3× above seasonal average.',
-        time: 'just now',
-        zone: null,
-        parcel: 'TH-09'
+        id: 'AL-NEW-01', level: 'warning',
+        title: 'Pheromone trap spike — Sector Rennsteig (TH-09)',
+        detail: 'Catch: 318 beetles/day — 3.4× above March average. Intervention flag raised.',
+        time: 'just now', zone: null
       },
       {
-        id: 'AL-NEW-002',
-        level: 'info',
-        message: 'New Sentinel-2 pass scheduled — coverage update in 2h',
-        detail: 'Planned acquisition for Thuringia East sector.',
-        time: 'just now',
-        zone: null,
-        parcel: null
-      },
-      {
-        id: 'AL-NEW-003',
-        level: 'warning',
-        message: 'Humidity below 35% threshold — Thuringian Forest Core',
-        detail: 'Sensor TH-063 and TH-102 both reporting low humidity. Beetle activity risk increased.',
-        time: 'just now',
-        zone: 'BZ-02',
-        parcel: 'TH-03'
+        id: 'AL-NEW-02', level: 'info',
+        title: 'Sentinel-2 acquisition scheduled in 2 hours',
+        detail: 'Coverage: Thuringia East — Saalfeld, Jena, Schwarza sectors.',
+        time: 'just now', zone: null
       }
     ];
+    var qi = 0;
 
-    let alertIdx = 0;
+    function inject() {
+      if (qi >= queue.length) return;
+      var alert = queue[qi++];
+      window.TerraData.ALERTS.unshift(alert);
 
-    function injectAlert() {
-      if (alertIdx >= fakeAlerts.length) return;
-
-      const alert = fakeAlerts[alertIdx++];
-      const { ALERTS } = window.TerraData;
-
-      // Prepend to data
-      ALERTS.unshift(alert);
-
-      // Prepend to DOM
-      const container = document.getElementById('alert-feed');
-      if (!container) return;
-
-      const el = buildAlertEl(alert, 0);
-      el.classList.add('new-alert');
-      container.insertBefore(el, container.firstChild);
-
-      // Update bell badge
-      updateBellBadge();
-
-      // Schedule next
-      setTimeout(injectAlert, 22000 + Math.random() * 15000);
+      var container = document.getElementById('alert-feed');
+      if (container) {
+        var el = buildAlertEl(alert);
+        el.classList.add('new-alert');
+        container.insertBefore(el, container.firstChild);
+        updateBellBadge();
+      }
+      setTimeout(inject, 25000 + Math.random() * 12000);
     }
 
-    // First injection after 18 seconds
-    setTimeout(injectAlert, 18000);
+    setTimeout(inject, 20000);
   }
 
   function updateBellBadge() {
-    const badge = document.querySelector('.bell-badge');
-    if (!badge) return;
-    const current = parseInt(badge.textContent, 10) || 0;
-    badge.textContent = current + 1;
-    badge.style.animation = 'none';
-    badge.offsetHeight; // reflow
-    badge.style.animation = 'bounce 0.6s ease';
+    var b = document.querySelector('.bell-badge');
+    if (!b) return;
+    b.textContent = (parseInt(b.textContent, 10) || 0) + 1;
+    b.style.animation = 'none';
+    b.offsetHeight; // reflow
+    b.style.animation = 'bounce 0.6s ease';
   }
 
-  // ── Render data sources panel ─────────────────────────
-  function renderDataSources(containerId) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-
-    const { DATA_SOURCES } = window.TerraData;
-
-    container.innerHTML = '';
-    DATA_SOURCES.forEach(src => {
-      const isLive = src.live;
-      const isPending = src.status === 'pending';
-
-      const el = document.createElement('div');
-      el.className = 'source-item';
-      el.innerHTML = `
-        <span class="source-status">${src.icon}</span>
-        <div style="flex:1; min-width:0;">
-          <div class="source-name">${src.name}</div>
-        </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          ${isLive ? `<div class="dot dot-green" style="animation: pulse-dot 2s ease-in-out infinite;"></div>` : ''}
-          ${isPending ? `<div class="dot" style="background:#D97706;"></div>` : ''}
-          <span class="source-time">${src.detail}</span>
-        </div>
-      `;
-      container.appendChild(el);
-    });
-  }
-
-  // ── Render citizen reports panel ──────────────────────
+  // ── Render citizen reports ──────────────────────────
   function renderCitizenReports(containerId) {
-    const container = document.getElementById(containerId);
+    var container = document.getElementById(containerId);
     if (!container) return;
 
-    const { CITIZEN_REPORTS } = window.TerraData;
-
+    // Show only first 4
+    var reports = window.TerraData.CITIZEN_REPORTS.slice(0, 4);
     container.innerHTML = '';
-    CITIZEN_REPORTS.forEach(report => {
-      const el = document.createElement('div');
+
+    reports.forEach(function (report) {
+      var el = document.createElement('div');
       el.className = 'citizen-card';
 
-      const statusHtml = report.status === 'verified'
-        ? `<span class="verified-badge">✓ Verified</span>`
-        : `<span class="pending-badge">⏳ Pending</span>`;
+      var statusHtml = report.status === 'verified'
+        ? '<span class="verified-badge">✓ Verified</span>'
+        : '<span class="pending-badge">⏳ Pending</span>';
 
-      const severityColors = {
-        critical: '#DC2626', high: '#EA580C',
-        medium: '#D97706', low: '#16A34A'
-      };
-      const sColor = severityColors[report.severity] || '#6B7280';
-
-      el.innerHTML = `
-        <div class="citizen-photo" style="background:${report.photo_bg};">${report.photo_emoji}</div>
-        <div class="citizen-content">
-          <div class="citizen-type" style="color:${sColor}">${report.type}</div>
-          <div class="citizen-location">📍 ${report.location}</div>
-          <div class="citizen-footer">
-            ${statusHtml}
-            <span style="font-size:11px;color:#9CA3AF;">${report.timestamp}</span>
-          </div>
-        </div>
-      `;
-
-      // Click → pan map to report location
-      el.addEventListener('click', function () {
-        if (window.TerraMap && window.panMapToZone) {
-          // Pan to report lat/lng if map is accessible
-          const mapEl = document.getElementById('map');
-          if (mapEl && window._leafletMap) {
-            window._leafletMap.setView([report.lat, report.lng], 12, { animate: true });
-          }
-        }
-      });
+      el.innerHTML =
+        '<div class="citizen-photo" style="background:' + report.photo_bg + ';">' + report.photo_emoji + '</div>' +
+        '<div class="citizen-content">' +
+          '<div class="citizen-type">' + report.short + '</div>' +
+          '<div class="citizen-location">📍 ' + report.area + '</div>' +
+          '<div class="citizen-footer">' +
+            statusHtml +
+            '<span style="font-size:11px;color:#9CA3AF;">' + report.timestamp + '</span>' +
+          '</div>' +
+        '</div>';
 
       container.appendChild(el);
     });
   }
 
-  // ── Risk summary stats ─────────────────────────────────
-  function renderRiskSummary() {
-    // Animate counter numbers on load
-    animateCounter('stat-zones', 12);
-    animateCounter('stat-critical', 3);
-    animateCounter('stat-hectares', 45000, true);
+  // ── Render data sources ──────────────────────────────
+  function renderDataSources(containerId) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+
+    var sources = window.TerraData.DATA_SOURCES;
+    container.innerHTML = '';
+
+    sources.forEach(function (src) {
+      var el = document.createElement('div');
+      el.className = 'source-item';
+
+      var isPending = src.status === 'pending';
+      var dotColor  = isPending ? '#D97706' : '#16A34A';
+      var dotAnim   = (!isPending && src.live)
+        ? 'animation:sourcePulse 2s ease-in-out infinite;'
+        : '';
+
+      el.innerHTML =
+        '<span class="source-status">' + src.icon + '</span>' +
+        '<div style="flex:1;min-width:0;">' +
+          '<div style="font-weight:600;font-size:13px;color:#1F2937;">' + src.name + '</div>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:6px;">' +
+          '<div style="width:7px;height:7px;border-radius:50%;background:' + dotColor + ';' + dotAnim + 'flex-shrink:0;"></div>' +
+          '<span style="font-size:11px;color:#6B7280;white-space:nowrap;">' + src.detail + '</span>' +
+        '</div>';
+
+      container.appendChild(el);
+    });
+
+    // Inject keyframe if not already present
+    if (!document.getElementById('sourcePulseKF')) {
+      var s = document.createElement('style');
+      s.id = 'sourcePulseKF';
+      s.textContent = '@keyframes sourcePulse{0%,100%{opacity:1;}50%{opacity:.45;}}';
+      document.head.appendChild(s);
+    }
   }
 
-  function animateCounter(id, target, thousands = false) {
-    const el = document.getElementById(id);
+  // ── Risk summary stat counters ───────────────────────
+  function renderRiskSummary() {
+    animateCounter('stat-zones',    12);
+    animateCounter('stat-critical', 3);
+    animateCounter('stat-hectares', 45200, true);
+  }
+
+  function animateCounter(id, target, thousands) {
+    var el = document.getElementById(id);
     if (!el) return;
-
-    const duration = 1200;
-    const start = performance.now();
-
+    var duration = 1100;
+    var start = performance.now();
     function tick(now) {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3); // ease-out-cubic
-      const value = Math.round(eased * target);
-
-      if (thousands) {
-        el.textContent = value.toLocaleString();
-      } else {
-        el.textContent = value;
-      }
-
-      if (progress < 1) requestAnimationFrame(tick);
+      var p = Math.min((now - start) / duration, 1);
+      var e = 1 - Math.pow(1 - p, 3); // ease-out-cubic
+      var v = Math.round(e * target);
+      el.textContent = thousands ? v.toLocaleString() : v;
+      if (p < 1) requestAnimationFrame(tick);
     }
-
     requestAnimationFrame(tick);
   }
 
-  // ── Update "live" timestamps ──────────────────────────
-  // Keeps the "X min ago" timestamps feeling current
-  function startTimestampUpdater() {
-    // No real updating needed for demo — timestamps stay as-is
-    // but we update the topbar date
-    updateTopbarDate();
+  // ── Topbar live date ─────────────────────────────────
+  function startClock() {
+    function update() {
+      var el = document.getElementById('topbar-date');
+      if (!el) return;
+      var now  = new Date();
+      var opts = { weekday:'short', year:'numeric', month:'short', day:'numeric',
+                   hour:'2-digit', minute:'2-digit' };
+      el.textContent = now.toLocaleString('en-GB', opts);
+    }
+    update();
+    setInterval(update, 30000);
   }
 
-  function updateTopbarDate() {
-    const el = document.getElementById('topbar-date');
-    if (!el) return;
-
-    const now = new Date();
-    const opts = {
-      weekday: 'short',
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    };
-    el.textContent = now.toLocaleString('en-DE', opts);
-
-    // Update every 30 seconds
-    setTimeout(updateTopbarDate, 30000);
-  }
-
-  // ── Public init ───────────────────────────────────────
+  // ── Public init ──────────────────────────────────────
   window.TerraAlerts = {
     init: function () {
       renderAlerts('alert-feed');
-      renderDataSources('data-sources-list');
       renderCitizenReports('citizen-reports-list');
+      renderDataSources('data-sources-list');
       renderRiskSummary();
-      startTimestampUpdater();
-      scheduleNewAlert();
+      startClock();
+      scheduleNewAlerts();
     }
   };
 

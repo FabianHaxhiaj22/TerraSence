@@ -7,8 +7,9 @@
   <meta name="description" content="Live bark beetle risk monitoring dashboard for Thuringian forests." />
 
   <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+        integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTLSeB68ARYJipY1SQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/dashboard.css" />
@@ -276,8 +277,9 @@
      4. Alerts (depends on TerraData)
      5. Charts (depends on TerraData)
 ══════════════════════════════════════ -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN/WPeE=" crossorigin=""></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
+        integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6KhA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="js/data.js"></script>
 <script src="js/map.js"></script>
 <script src="js/alerts.js"></script>
@@ -287,34 +289,38 @@
   // ── Bootstrap all modules ──
   document.addEventListener('DOMContentLoaded', function () {
 
-    // Initialize Leaflet map
+    // 1. Initialize Leaflet map (internally calls invalidateSize after 250ms)
     TerraMap.init();
 
-    // Render sidebar panels
+    // 2. Render sidebar panels
     TerraAlerts.init();
 
-    // Render AI prediction charts and gauge
+    // 3. Render AI prediction charts and gauge
     TerraCharts.init();
 
-    // Sidebar nav interaction
-    document.querySelectorAll('.nav-item:not(.disabled)').forEach(item => {
+    // 4. Extra invalidateSize insurance — called after full paint
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var mapEl = document.getElementById('map');
+        if (mapEl && mapEl._leaflet_id) {
+          // Leaflet stores the map on the element after init
+          var lMap = window.L && L.Map && mapEl._leaflet ? mapEl._leaflet : null;
+        }
+        // Re-trigger via TerraMap public API once window is fully painted
+        TerraMap && TerraMap.invalidate && TerraMap.invalidate();
+      }, 400);
+    });
+
+    // 5. Sidebar nav active state
+    document.querySelectorAll('.nav-item:not(.disabled)').forEach(function (item) {
       item.addEventListener('click', function () {
-        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(function (n) { n.classList.remove('active'); });
         this.classList.add('active');
       });
       item.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') this.click();
       });
     });
-
-    // Search input — filter parcels (cosmetic for demo)
-    const searchInput = document.querySelector('.search-input input');
-    if (searchInput) {
-      searchInput.addEventListener('input', function () {
-        // In a real app, this would filter the map + panels
-        // For demo, we just show the value is captured
-      });
-    }
 
   });
 </script>
