@@ -351,7 +351,21 @@ window.TerraMap = {
   switchView: switchView,
   invalidate: function() { if (map) map.invalidateSize(); },
   panToZone: function(id) { window.panMapToZone && window.panMapToZone(id); },
-  highlightZone: function() {}
+  highlightZone: function() {},
+  navigateToSector: function(slug) {
+    var sectors = {
+      'thuringian-forest-south': { center: [50.58, 10.60], zoom: 11 },
+      'hainich':                 { center: [51.08, 10.38], zoom: 12 },
+      'ilmenau':                 { center: [50.68, 10.92], zoom: 12 },
+      'schwarza-valley':         { center: [50.62, 11.17], zoom: 12 },
+      'saalfeld':                { center: [50.65, 11.35], zoom: 12 },
+      'kyffhauser':              { center: [51.37, 11.05], zoom: 12 },
+      'jena':                    { center: [50.93, 11.57], zoom: 12 },
+      'harz-edge':               { center: [51.45, 10.75], zoom: 12 }
+    };
+    var s = sectors[slug];
+    if (s && map) map.setView(s.center, s.zoom, { animate: true });
+  }
 };
 
 })();

@@ -108,6 +108,15 @@
 
     <!-- MAP PANE -->
     <div class="map-pane">
+      <!-- Sector deep-link banner (shown when arriving from analytics) -->
+      <div id="sector-banner" style="display:none;position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:500;max-width:600px;width:calc(100% - 32px);background:rgba(12,26,18,0.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(82,183,136,0.35);border-radius:12px;padding:13px 18px;align-items:center;gap:12px;font-family:'DM Sans',sans-serif;font-size:13.5px;color:#fff;box-shadow:0 4px 24px rgba(0,0,0,0.35);">
+        <span style="font-size:17px;flex-shrink:0;">🗺️</span>
+        <div style="flex:1;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#52B788;margin-bottom:3px;">Viewing from Analytics</div>
+          <div id="sector-banner-text" style="color:rgba(255,255,255,0.85);line-height:1.4;"></div>
+        </div>
+        <button onclick="document.getElementById('sector-banner').style.display='none'" style="background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;font-size:20px;line-height:1;padding:0;flex-shrink:0;" aria-label="Dismiss">×</button>
+      </div>
       <div id="map" aria-label="Interactive forest monitoring map for Thuringia"></div>
 
       <!-- Layer toggle control -->
@@ -198,15 +207,41 @@
     // 2. Right panel (renders overview cards, starts clock, schedules live alerts)
     TerraAlerts.init();
 
-    // 3. Charts init (no-op — charts rendered by TerraAlerts.switchView)
+    // 3. Sector deep-link from analytics page
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var sector = params.get('sector');
+      if (!sector) return;
+      var sectorInfo = {
+        'thuringian-forest-south': { name: 'Thuringian Forest South', beetle: '89%', fire: '62%', drought: '78%' },
+        'hainich':                 { name: 'Hainich National Park',   beetle: '72%', fire: '34%', drought: '45%' },
+        'ilmenau':                 { name: 'Ilmenau Region',          beetle: '58%', fire: '41%', drought: '67%' },
+        'schwarza-valley':         { name: 'Schwarza Valley',         beetle: '45%', fire: '28%', drought: '52%' },
+        'saalfeld':                { name: 'Saalfeld Forests',        beetle: '31%', fire: '22%', drought: '38%' },
+        'kyffhauser':              { name: 'Kyffh\u00e4user',         beetle: '18%', fire: '45%', drought: '25%' },
+        'jena':                    { name: 'Jena Forests',            beetle: '35%', fire: '31%', drought: '41%' },
+        'harz-edge':               { name: 'Harz Edge',               beetle: '52%', fire: '38%', drought: '58%' }
+      };
+      var info = sectorInfo[sector];
+      if (!info) return;
+      TerraMap.navigateToSector(sector);
+      var banner = document.getElementById('sector-banner');
+      var bannerText = document.getElementById('sector-banner-text');
+      if (banner && bannerText) {
+        bannerText.textContent = 'Viewing: ' + info.name + ' \u2014 ' + info.beetle + ' bark beetle risk, ' + info.fire + ' fire risk, ' + info.drought + ' drought';
+        banner.style.display = 'flex';
+      }
+    })();
+
+    // 4. Charts init (no-op — charts rendered by TerraAlerts.switchView)
     TerraCharts.init();
 
-    // 4. Extra invalidateSize after full paint
+    // 5. Extra invalidateSize after full paint
     window.addEventListener('load', function () {
       setTimeout(function () { TerraMap && TerraMap.invalidate && TerraMap.invalidate(); }, 400);
     });
 
-    // 5. Nav view switching
+    // 6. Nav view switching
     document.querySelectorAll('.nav-item[data-view]').forEach(function (item) {
       item.addEventListener('click', function () {
         var view = this.getAttribute('data-view');
