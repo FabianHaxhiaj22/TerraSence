@@ -9,11 +9,11 @@
   <link rel="stylesheet" href="css/landing.css" />
   <style>
     /* ── Hero stats ── */
-    .comm-hero-stats { display:flex; gap:40px; margin-top:44px; flex-wrap:wrap; }
-    .comm-hero-stat { display:flex; flex-direction:column; gap:4px; }
-    .comm-hero-stat-num { font-family:var(--font-heading); font-size:28px; color:#52B788; line-height:1; }
-    .comm-hero-stat-label { font-size:13px; color:rgba(255,255,255,0.45); }
-    .comm-hero-stat-divider { width:1px; background:rgba(255,255,255,0.1); align-self:stretch; }
+    .comm-hero-stats { display:flex; gap:44px; margin-top:48px; flex-wrap:wrap; align-items:center; }
+    .comm-hero-stat { display:flex; flex-direction:column; gap:5px; }
+    .comm-hero-stat-num { font-family:var(--font-body); font-size:38px; font-weight:700; color:#52B788; line-height:1; }
+    .comm-hero-stat-label { font-size:13px; color:rgba(255,255,255,0.4); letter-spacing:0.01em; }
+    .comm-hero-stat-divider { width:1px; height:44px; background:rgba(255,255,255,0.08); align-self:center; }
 
     /* ── How it works ── */
     .how-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:56px; }
@@ -27,7 +27,7 @@
     }
     .how-step:hover { background:rgba(255,255,255,0.05); border-color:rgba(82,183,136,0.15); transform:translateY(-4px); }
     .how-step-num { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#52B788; margin-bottom:14px; font-family:var(--font-body); }
-    .how-step-icon { font-size:36px; margin-bottom:16px; display:block; }
+    .how-step-icon { font-size:26px; margin-bottom:16px; display:flex; align-items:center; justify-content:center; width:52px; height:52px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:14px; }
     .how-step h3 { font-size:20px; color:#fff; margin-bottom:10px; }
     .how-step p { font-size:14px; color:rgba(255,255,255,0.45); line-height:1.7; }
 
@@ -42,17 +42,19 @@
     }
     .comm-tab-bar {
       display:flex; border-bottom:1px solid rgba(255,255,255,0.06);
-      background:rgba(255,255,255,0.02);
+      background:rgba(255,255,255,0.015);
+      padding:12px 20px; gap:6px; flex-wrap:wrap;
     }
     .comm-tab {
-      padding:16px 32px; cursor:pointer;
-      color:rgba(255,255,255,0.4); font-weight:500; font-size:15px;
-      font-family:var(--font-body); border-bottom:2px solid transparent;
+      padding:9px 22px; cursor:pointer;
+      color:rgba(255,255,255,0.4); font-weight:500; font-size:14px;
+      font-family:var(--font-body); border-radius:9px;
+      border:1px solid transparent;
       transition:all 0.2s ease; white-space:nowrap;
     }
-    .comm-tab:hover { color:rgba(255,255,255,0.7); }
-    .comm-tab.active { color:#52B788; border-bottom-color:#52B788; }
-    .comm-tab-pane { display:none; padding:44px 44px 48px; }
+    .comm-tab:hover { color:rgba(255,255,255,0.75); background:rgba(255,255,255,0.04); }
+    .comm-tab.active { color:#52B788; background:rgba(82,183,136,0.1); border-color:rgba(82,183,136,0.22); }
+    .comm-tab-pane { display:none; padding:44px 48px 52px; }
     .comm-tab-pane.active { display:block; }
 
     /* ── LEADERBOARD TAB ── */
@@ -146,6 +148,32 @@
     .reward-unlock { font-size:13px; color:rgba(255,255,255,0.5); font-family:var(--font-body); line-height:1.55; }
     .reward-prize { font-size:13px; color:#52B788; font-weight:600; font-family:var(--font-body); line-height:1.55; }
 
+    /* ── REWARDS CARD GRID ── */
+    .rewards-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .rw-card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:5px; position:relative; transition:all 0.25s ease; overflow:hidden; }
+    .rw-card:hover { background:rgba(255,255,255,0.05); border-color:rgba(82,183,136,0.15); transform:translateY(-2px); }
+    .rw-card.rw-done { opacity:0.55; }
+    .rw-card.rw-current { background:rgba(82,183,136,0.07); border-color:rgba(82,183,136,0.3); box-shadow:0 0 28px rgba(82,183,136,0.1),inset 0 1px 0 rgba(82,183,136,0.12); }
+    .rw-card.rw-current::before { content:''; position:absolute; top:-40px; right:-40px; width:140px; height:140px; background:radial-gradient(circle,rgba(82,183,136,0.12) 0%,transparent 70%); pointer-events:none; }
+    .rw-card.rw-next { border-color:rgba(82,183,136,0.15); }
+    .rw-card.rw-elder { grid-column:1/-1; padding:28px 32px; }
+    .rw-status-tag { display:inline-flex; align-items:center; gap:5px; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; font-family:var(--font-body); padding:3px 10px; border-radius:99px; width:fit-content; margin-bottom:6px; }
+    .rw-status-done { background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.35); }
+    .rw-status-current { background:rgba(82,183,136,0.15); color:#52B788; border:1px solid rgba(82,183,136,0.25); }
+    .rw-status-next { background:rgba(245,158,11,0.1); color:rgba(245,158,11,0.8); border:1px solid rgba(245,158,11,0.2); }
+    .rw-emoji { font-size:28px; line-height:1; margin-bottom:2px; }
+    .rw-name { font-family:var(--font-heading); font-size:19px; color:#fff; line-height:1.2; }
+    .rw-range { font-size:11px; color:rgba(255,255,255,0.28); font-family:var(--font-body); margin-bottom:2px; }
+    .rw-divider { height:1px; background:rgba(255,255,255,0.06); margin:10px 0 8px; }
+    .rw-unlocks { font-size:12px; color:rgba(255,255,255,0.42); font-family:var(--font-body); line-height:1.55; flex:1; }
+    .rw-prize-section { margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.05); }
+    .rw-prize-label { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:rgba(82,183,136,0.55); font-family:var(--font-body); margin-bottom:4px; }
+    .rw-prize { font-family:var(--font-body); font-size:18px; font-weight:700; color:#52B788; line-height:1.3; }
+    .rw-prize small { font-size:13px; font-weight:500; color:rgba(255,255,255,0.45); }
+    .rw-partner-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:24px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.06); }
+    .rw-partner-label { font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.22); font-family:var(--font-body); margin-right:4px; white-space:nowrap; }
+    .rw-partner-chip { font-size:12px; font-weight:500; color:rgba(255,255,255,0.38); background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); padding:4px 12px; border-radius:99px; font-family:var(--font-body); }
+
     /* ── IMPACT SECTION ── */
     .impact-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; }
     .impact-stat-card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:16px; padding:32px; transition:all 0.3s ease; }
@@ -208,10 +236,9 @@
       .how-steps { grid-template-columns:repeat(2,1fr); }
       .how-step:not(:last-child)::after { display:none; }
       .badges-grid { grid-template-columns:repeat(2,1fr); }
-      .reward-header, .reward-row { grid-template-columns:1fr; }
-      .reward-header { display:none; }
+      .rewards-grid { grid-template-columns:repeat(2,1fr); }
+      .rw-card.rw-elder { grid-column:1/-1; }
       .impact-stats { grid-template-columns:1fr; }
-      .comm-tab { padding:14px 20px; font-size:14px; }
       .comm-tab-pane { padding:32px 24px; }
     }
     @media (max-width:640px) {
@@ -220,6 +247,7 @@
       .lb-table th:nth-child(n+4), .lb-table td:nth-child(n+4) { display:none; }
       .comm-hero-stats { gap:20px; }
       .comm-hero-stat-divider { display:none; }
+      .rewards-grid { grid-template-columns:1fr; }
     }
   </style>
 </head>
@@ -254,7 +282,9 @@
      SECTION 1: HERO
 ════════════════════════════════════════════ -->
 <section class="page-hero" style="text-align:left;max-width:none;">
-  <div style="max-width:1080px;margin:0 auto;padding:0 5vw;">
+  <div class="hero-grid-bg"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 90% at 10% -10%,rgba(82,183,136,0.1) 0%,transparent 60%);pointer-events:none;z-index:1;"></div>
+  <div style="max-width:1080px;margin:0 auto;padding:0 5vw;position:relative;z-index:2;">
     <div class="hero-badge" style="display:inline-flex;margin-bottom:28px;animation:fadeInUp 0.5s 0.1s ease both;opacity:0;">
       <span class="hero-live-dot"></span>
       12,847 Forest Guardians active right now
@@ -642,60 +672,121 @@
 
     <!-- ── TAB 4: REWARDS ── -->
     <div class="comm-tab-pane" id="tab-rewards" role="tabpanel">
-      <h3 style="font-size:20px;color:#fff;margin-bottom:6px;">What you earn at every rank</h3>
-      <p style="font-size:14px;color:rgba(255,255,255,0.4);margin-bottom:24px;font-family:var(--font-body);">Higher ranks unlock exclusive features and real-world rewards from our partners.</p>
-
-      <div class="reward-table">
-        <div class="reward-header">
-          <div>Rank</div>
-          <div>What you unlock</div>
-          <div>Reward</div>
-        </div>
-
-        <div class="reward-row reward-done">
-          <div class="reward-rank-cell"><span class="reward-rank-name"><span class="reward-check">✓</span>🌱 Seedling</span><span class="reward-rank-range">0–5 observations</span></div>
-          <div class="reward-unlock">Basic app access, personal map</div>
-          <div class="reward-prize">Digital Forest Guardian certificate</div>
-        </div>
-
-        <div class="reward-row reward-done">
-          <div class="reward-rank-cell"><span class="reward-rank-name"><span class="reward-check">✓</span>🌿 Sapling</span><span class="reward-rank-range">6–20 observations</span></div>
-          <div class="reward-unlock">See nearby reports</div>
-          <div class="reward-prize">TerraSense sticker pack</div>
-        </div>
-
-        <div class="reward-row reward-current">
-          <div class="reward-rank-cell"><span class="reward-rank-name">🌲 Forester</span><span class="reward-rank-range">21–50 observations · <strong style="color:#52B788;">current</strong></span></div>
-          <div class="reward-unlock">Priority AI verification, forest health data</div>
-          <div class="reward-prize">&euro;10 Decathlon voucher</div>
-        </div>
-
-        <div class="reward-row">
-          <div class="reward-rank-cell"><span class="reward-rank-name">🏕️ Ranger</span><span class="reward-rank-range">51–100 observations</span></div>
-          <div class="reward-unlock">Validate others&rsquo; reports, contributor wall</div>
-          <div class="reward-prize">&euro;25 outdoor voucher + Ranger badge</div>
-        </div>
-
-        <div class="reward-row">
-          <div class="reward-rank-cell"><span class="reward-rank-name">🛡️ Guardian</span><span class="reward-rank-range">101–250 observations</span></div>
-          <div class="reward-unlock">Direct team chat, custom alert zones</div>
-          <div class="reward-prize">&euro;50 voucher + merch pack (t-shirt, bottle)</div>
-        </div>
-
-        <div class="reward-row">
-          <div class="reward-rank-cell"><span class="reward-rank-name">⚔️ Sentinel</span><span class="reward-rank-range">251–500 observations</span></div>
-          <div class="reward-unlock">Beta features, annual summit invite</div>
-          <div class="reward-prize">&euro;100 national park experience</div>
-        </div>
-
-        <div class="reward-row">
-          <div class="reward-rank-cell"><span class="reward-rank-name">🏔️ Forest Elder</span><span class="reward-rank-range">500+ observations</span></div>
-          <div class="reward-unlock">Advisory board, product roadmap input</div>
-          <div class="reward-prize">Free conservation trip weekend</div>
-        </div>
+      <div style="margin-bottom:28px;">
+        <h3 style="font-size:22px;color:#fff;margin-bottom:6px;font-family:var(--font-heading);">What you earn at every rank</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,0.4);font-family:var(--font-body);">Observations unlock real-world rewards from our outdoor partners.</p>
       </div>
 
-      <p style="font-size:12px;color:rgba(255,255,255,0.22);margin-top:20px;font-family:var(--font-body);">Rewards powered by: Komoot &nbsp;·&nbsp; Globetrotter &nbsp;·&nbsp; German National Parks &nbsp;·&nbsp; Plant-for-the-Planet &nbsp;·&nbsp; Local Caf&eacute;s</p>
+      <div class="rewards-grid">
+
+        <!-- Seedling — done -->
+        <div class="rw-card rw-done">
+          <div class="rw-status-tag rw-status-done">✓ Completed</div>
+          <div class="rw-emoji">🌱</div>
+          <div class="rw-name">Seedling</div>
+          <div class="rw-range">0 – 5 observations</div>
+          <div class="rw-divider"></div>
+          <div class="rw-unlocks">Basic app access · Personal observation map</div>
+          <div class="rw-prize-section">
+            <div class="rw-prize-label">Reward</div>
+            <div class="rw-prize">Digital Certificate</div>
+          </div>
+        </div>
+
+        <!-- Sapling — done -->
+        <div class="rw-card rw-done">
+          <div class="rw-status-tag rw-status-done">✓ Completed</div>
+          <div class="rw-emoji">🌿</div>
+          <div class="rw-name">Sapling</div>
+          <div class="rw-range">6 – 20 observations</div>
+          <div class="rw-divider"></div>
+          <div class="rw-unlocks">See other users' reports nearby</div>
+          <div class="rw-prize-section">
+            <div class="rw-prize-label">Reward</div>
+            <div class="rw-prize">Sticker Pack <small>(mailed to you)</small></div>
+          </div>
+        </div>
+
+        <!-- Forester — current -->
+        <div class="rw-card rw-current">
+          <div class="rw-status-tag rw-status-current">← You are here</div>
+          <div class="rw-emoji">🌲</div>
+          <div class="rw-name">Forester</div>
+          <div class="rw-range">21 – 50 observations</div>
+          <div class="rw-divider"></div>
+          <div class="rw-unlocks">Priority AI verification · Forest health data</div>
+          <div class="rw-prize-section">
+            <div class="rw-prize-label">Reward</div>
+            <div class="rw-prize">&euro;10 <small>Decathlon / Globetrotter voucher</small></div>
+          </div>
+        </div>
+
+        <!-- Ranger — next -->
+        <div class="rw-card rw-next">
+          <div class="rw-status-tag rw-status-next">↑ Next rank</div>
+          <div class="rw-emoji">🏕️</div>
+          <div class="rw-name">Ranger</div>
+          <div class="rw-range">51 – 100 observations</div>
+          <div class="rw-divider"></div>
+          <div class="rw-unlocks">Validate others' reports · Contributor wall feature</div>
+          <div class="rw-prize-section">
+            <div class="rw-prize-label">Reward</div>
+            <div class="rw-prize">&euro;25 <small>outdoor voucher + Ranger badge</small></div>
+          </div>
+        </div>
+
+        <!-- Guardian -->
+        <div class="rw-card">
+          <div class="rw-emoji">🛡️</div>
+          <div class="rw-name">Guardian</div>
+          <div class="rw-range">101 – 250 observations</div>
+          <div class="rw-divider"></div>
+          <div class="rw-unlocks">Direct chat with team · Custom alert zones · Early feature access</div>
+          <div class="rw-prize-section">
+            <div class="rw-prize-label">Reward</div>
+            <div class="rw-prize">&euro;50 <small>voucher + merch pack</small></div>
+          </div>
+        </div>
+
+        <!-- Sentinel -->
+        <div class="rw-card">
+          <div class="rw-emoji">⚔️</div>
+          <div class="rw-name">Sentinel</div>
+          <div class="rw-range">251 – 500 observations</div>
+          <div class="rw-divider"></div>
+          <div class="rw-unlocks">Beta tester status · Forest Guardian Summit · Name in impact report</div>
+          <div class="rw-prize-section">
+            <div class="rw-prize-label">Reward</div>
+            <div class="rw-prize">&euro;100 <small>national park experience</small></div>
+          </div>
+        </div>
+
+        <!-- Forest Elder — full width -->
+        <div class="rw-card rw-elder">
+          <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+            <div style="font-size:44px;flex-shrink:0;">🏔️</div>
+            <div style="flex:1;min-width:180px;">
+              <div class="rw-name" style="font-size:22px;margin-bottom:4px;">Forest Elder</div>
+              <div class="rw-range" style="margin-bottom:8px;">500+ observations · The pinnacle</div>
+              <div style="font-size:13px;color:rgba(255,255,255,0.4);font-family:var(--font-body);line-height:1.5;">Advisory board seat · Product roadmap input · Media feature opportunity · Permanent "Elder" crown badge</div>
+            </div>
+            <div style="flex-shrink:0;text-align:right;">
+              <div class="rw-prize-label" style="text-align:right;margin-bottom:6px;">Ultimate Reward</div>
+              <div class="rw-prize" style="font-size:20px;">All-expenses conservation<br>trip weekend in Europe 🌍</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="rw-partner-row">
+        <span class="rw-partner-label">Partners</span>
+        <span class="rw-partner-chip">Komoot</span>
+        <span class="rw-partner-chip">Globetrotter</span>
+        <span class="rw-partner-chip">German National Parks</span>
+        <span class="rw-partner-chip">Plant-for-the-Planet</span>
+        <span class="rw-partner-chip">Decathlon</span>
+      </div>
     </div>
 
   </div>
@@ -708,7 +799,7 @@
   <div class="section-inner">
     <div class="reveal">
       <p class="section-tag">Real impact</p>
-      <h2 class="section-title">Your impact is real</h2>
+      <h2 class="section-title">Your impact is <span style="background:linear-gradient(135deg,#52B788 0%,#95D5B2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">real</span></h2>
       <p class="section-subtitle">Every observation feeds our AI. Here's what the community has accomplished.</p>
     </div>
     <div class="impact-stats">
@@ -768,7 +859,7 @@
 ════════════════════════════════════════════ -->
 <section class="comm-cta" id="join">
   <div class="comm-cta-inner reveal">
-    <h2>Ready to become a<br>Forest Guardian?</h2>
+    <h2>Ready to become a<br><span style="background:linear-gradient(135deg,#52B788 0%,#95D5B2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Forest Guardian?</span></h2>
     <p>Download the app, take a walk, and start protecting the forests around you.</p>
     <a href="#" class="btn btn-primary btn-lg">Join the Community</a>
     <p class="comm-cta-sub">Already a member? <a href="dashboard.html">Open Dashboard &rarr;</a></p>
