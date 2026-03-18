@@ -41,6 +41,7 @@ Vanilla HTML · CSS (Grid + Flexbox) · JavaScript · Leaflet.js (CDN) · Google
 
 ## Changelog
 
+- **v0.5.0** — Complete design overhaul, light/dark mode toggle, pricing page, about page, contact page, unified color system
 - **v0.4.0** — Analytics page with AI prediction engine, threat matrix, cross-source correlation visualization
 - **v0.3.0** — View-based navigation with fire risk, drought monitor, and satellite coverage
 - **v0.2.0** — Map with forest health polygons, beetle risk zones, sensor markers, alerts feed, AI predictions
