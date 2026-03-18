@@ -822,6 +822,28 @@ h1, h2, h3, h4, h5, h6 {
   align-items: stretch;
 }
 
+/* Wrapper enables badge to sit above card border */
+.pricing-card-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.popular-badge {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #52B788;
+  color: #0C1A12;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 20px;
+  border-radius: 20px;
+  z-index: 2;
+  white-space: nowrap;
+  font-family: var(--font-body);
+}
+
 .pricing-card {
   padding: 36px 28px;
   display: flex;
@@ -915,9 +937,11 @@ h1, h2, h3, h4, h5, h6 {
   color: #fff;
 }
 /* Stagger pricing cards */
-.pricing-grid .pricing-card:nth-child(2) { transition-delay: 0.08s; }
-.pricing-grid .pricing-card:nth-child(3) { transition-delay: 0.16s; }
-.pricing-grid .pricing-card:nth-child(4) { transition-delay: 0.24s; }
+.pricing-grid .pricing-card-wrapper:nth-child(2) { transition-delay: 0.08s; }
+.pricing-grid .pricing-card-wrapper:nth-child(3) { transition-delay: 0.16s; }
+.pricing-grid .pricing-card-wrapper:nth-child(4) { transition-delay: 0.24s; }
+/* Card fills wrapper height */
+.pricing-card-wrapper .pricing-card { flex: 1; }
 
 /* FAQ */
 .faq-section { padding: 80px 5vw 100px; }

@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/landing.css" />
   <style>
     /* ── Hero stats ── */
-    .comm-hero-stats { display:flex; gap:0; margin-top:48px; flex-wrap:wrap; align-items:center; }
+    .comm-hero-stats { display:flex; gap:0; margin-top:48px; flex-wrap:wrap; align-items:center; justify-content:center; }
     .comm-hero-stat { display:flex; flex-direction:column; gap:5px; padding-right:44px; border-right:1px solid rgba(255,255,255,0.08); }
     .comm-hero-stat:not(:first-child) { padding-left:44px; }
     .comm-hero-stat:last-child { border-right:none; padding-right:0; }
@@ -283,23 +283,23 @@
 <!-- ════════════════════════════════════════════
      SECTION 1: HERO
 ════════════════════════════════════════════ -->
-<section class="page-hero" style="text-align:left;max-width:none;">
+<section class="page-hero" style="text-align:center;max-width:none;">
   <div class="hero-grid-bg"></div>
-  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 90% at 10% -10%,rgba(82,183,136,0.1) 0%,transparent 60%);pointer-events:none;z-index:1;"></div>
-  <div style="max-width:1080px;margin:0 auto;padding:0 5vw;position:relative;z-index:2;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 90% at 50% -10%,rgba(82,183,136,0.1) 0%,transparent 60%);pointer-events:none;z-index:1;"></div>
+  <div style="max-width:1080px;margin:0 auto;padding:0 5vw;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;">
     <div class="hero-badge" style="display:inline-flex;margin-bottom:28px;animation:fadeInUp 0.5s 0.1s ease both;opacity:0;">
       <span class="hero-live-dot"></span>
       12,847 Forest Guardians active right now
     </div>
-    <h1 style="font-size:52px;text-align:left;max-width:800px;margin-bottom:22px;animation:fadeInUp 0.55s 0.25s ease both;opacity:0;">
+    <h1 style="font-size:56px;text-align:center;max-width:800px;margin:0 auto 22px;animation:fadeInUp 0.55s 0.25s ease both;opacity:0;">
       Protect forests.<br>
       Earn rewards.<br>
       <span style="background:linear-gradient(135deg,#52B788 0%,#95D5B2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Join 12,847 Forest Guardians.</span>
     </h1>
-    <p style="font-size:17px;color:rgba(255,255,255,0.55);max-width:560px;line-height:1.75;margin-bottom:36px;animation:fadeInUp 0.55s 0.4s ease both;opacity:0;">
+    <p style="font-size:17px;color:rgba(255,255,255,0.55);max-width:520px;line-height:1.75;margin:0 auto 36px;text-align:center;animation:fadeInUp 0.55s 0.4s ease both;opacity:0;">
       Every photo you take, every trail you walk, every anomaly you spot helps our AI predict threats weeks earlier. Your observations have real impact &mdash; and we reward you for it.
     </p>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;animation:fadeInUp 0.55s 0.55s ease both;opacity:0;">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;animation:fadeInUp 0.55s 0.55s ease both;opacity:0;">
       <a href="contribute.html" class="btn btn-primary btn-lg">Start Contributing</a>
       <a href="#community-tabs" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.22);color:#fff;">View Leaderboard</a>
     </div>
@@ -325,7 +325,7 @@
 ════════════════════════════════════════════ -->
 <section class="section" style="padding-top:80px;padding-bottom:80px;">
   <div class="section-inner">
-    <div class="reveal">
+    <div class="reveal" style="text-align:center;">
       <p class="section-tag">How it works</p>
       <h2 class="section-title">How citizen science works on TerraSense</h2>
     </div>
