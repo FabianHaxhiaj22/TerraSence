@@ -41,6 +41,7 @@ Vanilla HTML · CSS (Grid + Flexbox) · JavaScript · Leaflet.js (CDN) · Google
 
 ## Changelog
 
+- **v0.7.0** — Final design polish, pricing fix, community centering, presentation-ready build
 - **v0.6.0** — Community page with Forest Guardian ranks, achievement badges, leaderboards, reward partners, contribute page, bark beetle info page, bug fixes
 - **v0.5.0** — Complete design overhaul, light/dark mode toggle, pricing page, about page, contact page, unified color system
 - **v0.4.0** — Analytics page with AI prediction engine, threat matrix, cross-source correlation visualization
