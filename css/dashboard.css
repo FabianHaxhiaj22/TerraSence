@@ -727,3 +727,48 @@ html, body { height: 100%; overflow: hidden; }
   .main-content { grid-template-columns: 1fr; grid-template-rows: 55vh 1fr; }
   .right-panel { overflow-y: auto; }
 }
+
+/* ── Leaflet popup — dark mode overrides ── */
+[data-theme="dark"] .leaflet-popup-content-wrapper {
+  background: #1a2e22;
+  color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+[data-theme="dark"] .leaflet-popup-tip {
+  background: #1a2e22;
+}
+[data-theme="dark"] .leaflet-popup-content {
+  color: rgba(255,255,255,0.85);
+}
+[data-theme="dark"] .leaflet-popup-content strong {
+  color: #ffffff;
+}
+[data-theme="dark"] .leaflet-popup-content span[style*="color:#6B7280"],
+[data-theme="dark"] .leaflet-popup-content span[style*="color:#9CA3AF"] {
+  color: rgba(255,255,255,0.4) !important;
+}
+[data-theme="dark"] .leaflet-popup-close-button {
+  color: rgba(255,255,255,0.5) !important;
+}
+[data-theme="dark"] .leaflet-popup-close-button:hover {
+  color: #fff !important;
+}
+
+/* ── Map layer toggle panel — dark mode ── */
+[data-theme="dark"] .map-layer-toggle {
+  background: rgba(12,26,18,0.92);
+  border-color: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.8);
+}
+[data-theme="dark"] .layer-toggle-title {
+  color: rgba(255,255,255,0.4);
+  border-color: rgba(255,255,255,0.06);
+}
+[data-theme="dark"] .layer-item {
+  color: rgba(255,255,255,0.7);
+}
+[data-theme="dark"] .layer-item:hover {
+  color: #fff;
+}

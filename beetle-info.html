@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Understanding Bark Beetles — TerraSense</title>
+  <meta name="description" content="Europe's silent forest killer — and how citizen science helps stop it. Learn to identify bark beetle damage and protect Thuringia's forests." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <style>
+    /* ── Info cards ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .info-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 36px;
+      transition: all 0.3s ease;
+    }
+    .info-card:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(82,183,136,0.15);
+    }
+    .info-card-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .info-card h3 {
+      font-size: 20px;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .info-card p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.75;
+    }
+    .info-card strong { color: rgba(255,255,255,0.8); }
+
+    /* ── Stats highlight row ── */
+    .crisis-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .crisis-stat {
+      background: rgba(220,38,38,0.06);
+      border: 1px solid rgba(220,38,38,0.12);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+    .crisis-stat-num {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      color: #EF4444;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .crisis-stat-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.5;
+    }
+
+    /* ── Climate factors ── */
+    .climate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .climate-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 14px;
+      padding: 24px;
+      transition: all 0.3s ease;
+    }
+    .climate-item:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(82,183,136,0.1);
+    }
+    .climate-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+    .climate-text h4 { font-size: 16px; color: #fff; margin-bottom: 6px; }
+    .climate-text p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+    .climate-text strong { color: #F59E0B; }
+
+    /* ── How to spot ── */
+    .spot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .spot-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 28px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .spot-card:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(82,183,136,0.2);
+      transform: translateY(-4px);
+    }
+    .spot-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+    .spot-card h3 { font-size: 17px; color: #fff; margin-bottom: 8px; }
+    .spot-card p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.65; }
+    .spot-tip {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #52B788;
+      background: rgba(82,183,136,0.08);
+      border: 1px solid rgba(82,183,136,0.12);
+      border-radius: 8px;
+      padding: 8px 12px;
+      line-height: 1.5;
+    }
+    .spot-tip::before { content: '📸 '; }
+
+    /* ── Detection pipeline ── */
+    .detect-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .detect-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .detect-card:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(82,183,136,0.15);
+      transform: translateY(-3px);
+    }
+    .detect-card .detect-icon { font-size: 32px; margin-bottom: 12px; display: block; }
+    .detect-card h4 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 8px; font-family: var(--font-body); }
+    .detect-card p { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+    .detect-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(82,183,136,0.35);
+      font-size: 22px;
+      padding-top: 40px;
+    }
+
+    /* ── CTA ── */
+    .bi-cta {
+      padding: 120px 5vw;
+      text-align: center;
+    }
+    .bi-cta-inner { max-width: 600px; margin: 0 auto; }
+    .bi-cta h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 4vw, 44px);
+      color: #fff;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .bi-cta p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .bi-cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── Reveal ── */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .crisis-stats { grid-template-columns: repeat(2, 1fr); }
+      .spot-grid { grid-template-columns: repeat(2, 1fr); }
+      .detect-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .crisis-stats { grid-template-columns: 1fr 1fr; }
+      .spot-grid { grid-template-columns: 1fr; }
+      .detect-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════ -->
+<nav class="nav nav-dark" id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <circle cx="14" cy="14" r="14" fill="#1B4332"/>
+      <path d="M14 6 C14 6, 8 11, 8 16 C8 19.3 10.7 22 14 22 C17.3 22 20 19.3 20 16 C20 11 14 6 14 6 Z" fill="#52B788"/>
+      <path d="M14 10 C14 10, 10 13.5 10 16.5 C10 18.4 11.8 20 14 20" fill="#2D6A4F"/>
+      <line x1="14" y1="20" x2="14" y2="24" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    TerraSense
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html#platform">Platform</a></li>
+    <li><a href="community.html">Community</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="dashboard.html" class="btn btn-primary btn-nav">Open Dashboard &rarr;</a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section class="page-hero">
+  <div class="hero-badge" style="display:inline-flex;margin-bottom:24px;animation:fadeInUp 0.5s 0.1s ease both;opacity:0;">
+    <span class="hero-live-dot"></span>
+    Active outbreak monitoring — Thuringia
+  </div>
+  <h1 style="animation:fadeInUp 0.55s 0.25s ease both;opacity:0;">Understanding the bark beetle crisis</h1>
+  <p style="animation:fadeInUp 0.55s 0.4s ease both;opacity:0;">
+    Europe's silent forest killer &mdash; and how citizen science helps stop it
+  </p>
+</section>
+
+<!-- ════════════════════════════════════════════
+     WHAT ARE BARK BEETLES?
+════════════════════════════════════════════ -->
+<section class="section" style="padding-top:80px;">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-tag">The species</p>
+      <h2 class="section-title">What are bark beetles?</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card reveal">
+        <span class="info-card-icon">🪲</span>
+        <h3>Tiny but devastating</h3>
+        <p>Bark beetles (<em>Ips typographus</em>) are <strong>just 4–5mm long</strong> — barely visible to the naked eye. They bore through tree bark to lay eggs in the nutritious inner layer. In healthy forests, trees defend themselves with resin. But drought-stressed trees can't produce enough, and beetle populations explode.</p>
+      </div>
+      <div class="info-card reveal" style="transition-delay:0.08s;">
+        <span class="info-card-icon">🔢</span>
+        <h3>Exponential reproduction</h3>
+        <p>A single female lays <strong>60–80 eggs</strong>. Each offspring can reproduce within <strong>6–8 weeks</strong>. One infested tree can produce <strong>100,000 beetles</strong> in a single season — and they'll immediately target neighboring trees, creating a wave of destruction that's almost impossible to stop once started.</p>
+      </div>
+      <div class="info-card reveal" style="transition-delay:0.04s;">
+        <span class="info-card-icon">🌲</span>
+        <h3>The tree's defense system</h3>
+        <p>Healthy spruce trees fight back by flooding beetle entry holes with sticky resin — literally drowning the attacker. But this defense requires <strong>adequate soil moisture</strong>. During drought years, resin production drops by up to 60%, leaving trees defenseless. Beetle galleries visible under bark show where the battle was lost.</p>
+      </div>
+      <div class="info-card reveal" style="transition-delay:0.12s;">
+        <span class="info-card-icon">⏱️</span>
+        <h3>The detection window</h3>
+        <p>Once beetles are visible on the outside of a tree, it is <strong>already dying</strong>. Effective intervention requires detecting stress <em>before</em> beetles arrive. TerraSense monitors NDVI decline, soil moisture, and temperature anomalies to predict which stands are vulnerable — typically <strong>2–4 weeks before visible damage</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     WHY IS IT A CRISIS NOW?
+════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-tag">The crisis</p>
+      <h2 class="section-title">Why is it a crisis now?</h2>
+      <p class="section-subtitle">Climate change is creating perfect conditions for explosive beetle population growth.</p>
+    </div>
+
+    <div class="crisis-stats">
+      <div class="crisis-stat reveal">
+        <div class="crisis-stat-num">18M</div>
+        <div class="crisis-stat-label">m³ of timber lost in Germany in 2023</div>
+      </div>
+      <div class="crisis-stat reveal" style="transition-delay:0.07s;">
+        <div class="crisis-stat-num">6M</div>
+        <div class="crisis-stat-label">m³ lost in Thuringia — worst affected state</div>
+      </div>
+      <div class="crisis-stat reveal" style="transition-delay:0.14s;">
+        <div class="crisis-stat-num">+40%</div>
+        <div class="crisis-stat-label">increase in beetle survival rate due to warmer winters</div>
+      </div>
+      <div class="crisis-stat reveal" style="transition-delay:0.21s;">
+        <div class="crisis-stat-num">3 wks</div>
+        <div class="crisis-stat-label">earlier breeding season than 20 years ago</div>
+      </div>
+    </div>
+
+    <div class="climate-list" style="margin-top:48px;">
+      <div class="climate-item reveal">
+        <span class="climate-icon">🌡️</span>
+        <div class="climate-text">
+          <h4>Warmer winters</h4>
+          <p>Bark beetles historically died in large numbers during cold winters. With average winter temperatures rising by <strong>+1.8°C</strong> since 1990, survival rates have increased by <strong>up to 40%</strong>. More beetles survive to breed in spring — and each generation produces the next wave.</p>
+        </div>
+      </div>
+      <div class="climate-item reveal">
+        <span class="climate-icon">🌸</span>
+        <div class="climate-text">
+          <h4>Earlier springs</h4>
+          <p>Beetle emergence is triggered by temperature, not calendar date. Breeding now starts <strong>2–3 weeks earlier</strong> than it did 20 years ago. This extends the active season, often allowing for an additional full generation per year — dramatically multiplying the season-end population.</p>
+        </div>
+      </div>
+      <div class="climate-item reveal">
+        <span class="climate-icon">🌵</span>
+        <div class="climate-text">
+          <h4>Drought-stressed trees</h4>
+          <p>The 2018–2020 European drought was catastrophic. Soil moisture across Thuringia dropped to levels not recorded in modern history. Drought-stressed trees <strong>cannot produce resin</strong> — their only defense — making entire forest stands effectively defenseless. Beetle populations found no resistance and exploded.</p>
+        </div>
+      </div>
+      <div class="climate-item reveal">
+        <span class="climate-icon">🌲</span>
+        <div class="climate-text">
+          <h4>Monoculture forests</h4>
+          <p>Much of Thuringia's forest is <strong>Norway spruce monoculture</strong> — planted for timber in the 19th century. Spruce is the bark beetle's preferred host. A diverse forest would limit outbreak spread naturally; a single-species stand is effectively an unlimited food source for expanding beetle populations.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     HOW TO SPOT BARK BEETLE DAMAGE
+════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-tag">Field guide</p>
+      <h2 class="section-title">How to spot bark beetle damage</h2>
+      <p class="section-subtitle">These are the signs to look for on your next forest walk. Each one is worth reporting.</p>
+    </div>
+
+    <div class="spot-grid">
+
+      <div class="spot-card reveal">
+        <span class="spot-icon">🪵</span>
+        <h3>Bore dust at the base</h3>
+        <p>Fine reddish-brown sawdust piled up at the base of spruce trees or in bark crevices. This is frass — waste material from beetles boring through the bark. It's often the first visible sign.</p>
+        <div class="spot-tip">Photograph the dust close-up and the full tree trunk in the same photo.</div>
+      </div>
+
+      <div class="spot-card reveal" style="transition-delay:0.06s;">
+        <span class="spot-icon">🕳️</span>
+        <h3>Entry holes in bark</h3>
+        <p>Small round holes, roughly <strong>2–3mm diameter</strong>, punched into the bark. You may see dozens on a single tree. Fresh holes have lighter-colored edges; old holes are darker. Sometimes surrounded by resin droplets (the tree fighting back).</p>
+        <div class="spot-tip">Get close and photograph the bark directly — include something for scale.</div>
+      </div>
+
+      <div class="spot-card reveal" style="transition-delay:0.12s;">
+        <span class="spot-icon">🌿</span>
+        <h3>Crown browning</h3>
+        <p>Needles turning brown or reddish-brown from the <strong>top of the canopy downward</strong>. This differs from normal autumn senescence — it starts at the top and spreads, and happens in summer. By the time the whole crown is brown, the tree is dead.</p>
+        <div class="spot-tip">Photograph from a distance showing the full crown against the sky.</div>
+      </div>
+
+      <div class="spot-card reveal" style="transition-delay:0.06s;">
+        <span class="spot-icon">🦜</span>
+        <h3>Woodpecker activity</h3>
+        <p>Woodpeckers feed on beetle larvae under the bark. Patches of <strong>stripped bark</strong> or fresh woodpecker holes concentrated on a few trees — especially if the trees look otherwise unhealthy — is a reliable indicator of active infestation below the surface.</p>
+        <div class="spot-tip">Note how many trees are affected and photograph the pattern of damage.</div>
+      </div>
+
+      <div class="spot-card reveal" style="transition-delay:0.12s;">
+        <span class="spot-icon">💧</span>
+        <h3>Resin tubes on trunk</h3>
+        <p>Small white or brown teardrop-shaped blobs on the trunk — solidified resin where the tree attempted to flush out an attacker. Multiple resin tubes means the tree is <strong>actively under attack</strong> but still fighting. This is the best time to report.</p>
+        <div class="spot-tip">These can look like small white dots or brown tears — photograph the full section of trunk showing the pattern.</div>
+      </div>
+
+      <div class="spot-card reveal" style="transition-delay:0.18s;">
+        <span class="spot-icon">🌿</span>
+        <h3>S-shaped galleries</h3>
+        <p>If you find freshly fallen or peeled bark, look underneath. Bark beetles carve distinctive <strong>S-shaped or star-shaped galleries</strong> in the inner bark (cambium layer) where they lay eggs. This is definitive proof of infestation and extremely valuable to report.</p>
+        <div class="spot-tip">Only photograph bark that is already fallen or naturally detached — don't damage live trees.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     HOW TERRASENSE DETECTS BEETLES EARLY
+════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-tag">Our detection system</p>
+      <h2 class="section-title">How TerraSense detects beetles early</h2>
+      <p class="section-subtitle">Four intelligence layers, each catching what the others miss.</p>
+    </div>
+
+    <div class="detect-grid">
+      <div class="detect-card reveal">
+        <span class="detect-icon">🛰️</span>
+        <h4>Satellite</h4>
+        <p>NDVI decline in Sentinel-2 imagery shows canopy stress <strong>2–3 weeks before</strong> visible browning. We monitor 550,000 hectares every 5 days.</p>
+      </div>
+      <div class="detect-card reveal" style="transition-delay:0.07s;">
+        <span class="detect-icon">📡</span>
+        <h4>Sensors</h4>
+        <p>Rising soil temperature in spring triggers beetle emergence. Dryad LoRaWAN sensors detect the temperature thresholds that predict flight activity.</p>
+      </div>
+      <div class="detect-card reveal" style="transition-delay:0.14s;">
+        <span class="detect-icon">🌤️</span>
+        <h4>Weather</h4>
+        <p>The drought index identifies which stands are moisture-stressed and therefore vulnerable. Beetles preferentially attack weakened trees.</p>
+      </div>
+      <div class="detect-card reveal" style="transition-delay:0.21s;">
+        <span class="detect-icon">👥</span>
+        <h4>Citizens</h4>
+        <p>Your ground-level photos catch what satellites miss under the forest canopy. Bore dust, entry holes, and resin tubes are invisible from space.</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:40px;background:rgba(82,183,136,0.06);border:1px solid rgba(82,183,136,0.15);border-radius:16px;padding:32px 36px;">
+      <p style="font-size:15px;color:rgba(255,255,255,0.6);line-height:1.8;margin:0;">
+        <strong style="color:#52B788;">The AI correlation:</strong> NDVI decline + soil temperature anomaly + drought index + citizen report = bark beetle alert with <strong style="color:#fff;">94.2% accuracy</strong>, issued <strong style="color:#fff;">2–4 weeks before visible damage</strong>. This is the window where intervention is still possible.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CTA
+════════════════════════════════════════════ -->
+<section class="bi-cta">
+  <div class="bi-cta-inner reveal">
+    <h2>Now you know what to look for.<br>Help us protect Thuringia's forests.</h2>
+    <p>Every observation you submit — even a simple bore dust photo — helps our AI predict the next outbreak before it starts.</p>
+    <div class="bi-cta-btns">
+      <a href="community.html" class="btn btn-primary btn-lg">Submit an Observation</a>
+      <a href="dashboard.html" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.22);color:#fff;">View the Dashboard</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="14" fill="#2D6A4F"/>
+          <path d="M14 6 C14 6, 8 11, 8 16 C8 19.3 10.7 22 14 22 C17.3 22 20 19.3 20 16 C20 11 14 6 14 6 Z" fill="#52B788"/>
+          <path d="M14 10 C14 10, 10 13.5 10 16.5 C10 18.4 11.8 20 14 20" fill="#2D6A4F" opacity=".6"/>
+        </svg>
+        TerraSense
+      </div>
+      <p class="footer-tagline">AI-powered forest intelligence for Europe</p>
+      <p class="footer-copy">&copy; 2026 TerraSense</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="analytics.html">Analytics</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="#">Documentation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <ul>
+        <li><a href="community.html">Forest Guardians</a></li>
+        <li><a href="beetle-info.html">Bark Beetle Guide</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    All data shown is simulated for demonstration purposes. Built for the Smart Forest Monitoring Challenge.
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', function () {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+
+  /* Trigger hero animations */
+  document.querySelectorAll('[style*="opacity:0"]').forEach(function (el) {
+    el.style.opacity = '';
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -226,23 +226,16 @@ function buildOroratechLayer() {
   var lg = L.layerGroup();
   L.circle([50.9,11.0], {
     radius:200000, color:'#7C3AED',
-    fillColor:'rgba(124,58,237,.05)', fillOpacity:1,
+    fillColor:'rgba(124,58,237,.03)', fillOpacity:1,
     weight:2, dashArray:'10,8'
   }).bindPopup(
-    '<div style="font-family:sans-serif;font-size:13px;line-height:1.7">' +
-    '<strong style="color:#7C3AED">🛰️ OroraTech Satellite Coverage</strong><br>' +
-    '<strong>400 km</strong> swath · <strong>200 m</strong> base resolution<br>' +
-    'AI-enhanced to <strong>4 m × 4 m</strong> fire detection<br>' +
-    'Full-constellation revisit: <strong>30 min</strong><br>' +
-    '<span style="color:#D97706">⏳ Integration pending Q2 2026</span></div>'
+    '<div style="font-family:sans-serif;font-size:13px;line-height:1.8;min-width:220px">' +
+    '<strong style="color:#7C3AED;font-size:14px">🛰️ OroraTech Satellite Coverage</strong><br><br>' +
+    '<span style="color:#6B7280">Swath</span>&nbsp;&nbsp;<strong>400 km</strong><br>' +
+    '<span style="color:#6B7280">Base resolution</span>&nbsp;&nbsp;<strong>200 m</strong><br>' +
+    '<span style="color:#6B7280">AI-enhanced</span>&nbsp;&nbsp;<strong>4 m × 4 m detection</strong><br>' +
+    '<span style="color:#6B7280">Status</span>&nbsp;&nbsp;<span style="color:#D97706">⏳ Integration Q2 2026</span></div>'
   ).addTo(lg);
-  L.marker([52.72, 11.0], { icon: L.divIcon({
-    className: '',
-    html: '<div style="font-size:10px;font-weight:700;color:#7C3AED;background:rgba(255,255,255,.92);' +
-          'padding:2px 8px;border-radius:4px;border:1px solid #7C3AED;white-space:nowrap">' +
-          'OroraTech Coverage Zone</div>',
-    iconAnchor: [80,8]
-  })}).addTo(lg);
   return lg;
 }
 
@@ -311,7 +304,7 @@ function switchView(view) {
 
   // Sync checkboxes
   document.querySelectorAll('[data-layer]').forEach(function(cb) {
-    var m = { ndvi:'forest', beetle:'beetle', sensors:'sensors', weather:'weather', citizen:'citizen' };
+    var m = { ndvi:'forest', beetle:'beetle', sensors:'sensors', weather:'weather', citizen:'citizen', ororatech:'ororatech' };
     cb.checked = keys.indexOf(m[cb.getAttribute('data-layer')] || '') !== -1;
   });
 
@@ -345,7 +338,7 @@ function init() {
   // Wire layer toggle checkboxes
   document.querySelectorAll('[data-layer]').forEach(function(cb) {
     cb.addEventListener('change', function() {
-      var m = { ndvi:'forest', beetle:'beetle', sensors:'sensors', weather:'weather', citizen:'citizen' };
+      var m = { ndvi:'forest', beetle:'beetle', sensors:'sensors', weather:'weather', citizen:'citizen', ororatech:'ororatech' };
       var k = m[cb.getAttribute('data-layer')];
       if (!k || !layers[k]) return;
       if (cb.checked) { layers[k].addTo(map); } else { map.removeLayer(layers[k]); }
