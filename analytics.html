@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/dashboard.css" />
   <link rel="stylesheet" href="css/analytics.css" />
+  <script>(function(){var t=localStorage.getItem('ts-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
 
@@ -94,6 +95,7 @@
       <span class="bell-badge" aria-label="3 alerts">3</span>
     </button>
 
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode" title="Toggle theme">🌙</button>
     <div class="user-avatar" role="button" tabindex="0" aria-label="User menu — Bauhaus Weimar" title="Bauhaus-Universität Weimar">BW</div>
   </header>
 
@@ -580,7 +582,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     TerraAnalytics.init();
 
-    // Topbar clock (same as dashboard)
+    // Topbar clock
     (function () {
       var el = document.getElementById('topbar-date');
       function update() {
@@ -592,6 +594,60 @@
       }
       update();
       setInterval(update, 30000);
+    })();
+
+    // ── Theme toggle ──
+    (function () {
+      var toggle = document.getElementById('theme-toggle');
+      var html   = document.documentElement;
+
+      function chartColors(isDark) {
+        return {
+          grid:   isDark ? 'rgba(255,255,255,0.06)' : '#F3F4F6',
+          tick:   isDark ? 'rgba(255,255,255,0.45)' : '#6B7280',
+          legend: isDark ? 'rgba(255,255,255,0.65)' : '#374151',
+          border: isDark ? '#101E16'                : '#ffffff'
+        };
+      }
+
+      function updateCharts(isDark) {
+        if (!window.Chart) return;
+        var c = chartColors(isDark);
+        Object.values(Chart.instances).forEach(function (chart) {
+          var opts = chart.config.options;
+          if (opts.scales) {
+            Object.values(opts.scales).forEach(function (scale) {
+              if (scale.grid) scale.grid.color = c.grid;
+              if (scale.ticks) scale.ticks.color = c.tick;
+            });
+          }
+          if (opts.plugins && opts.plugins.legend && opts.plugins.legend.labels) {
+            opts.plugins.legend.labels.color = c.legend;
+          }
+          if (chart.config.type === 'doughnut') {
+            chart.config.data.datasets.forEach(function (ds) {
+              if (ds.borderColor !== undefined) {
+                ds.borderColor = c.border;
+                ds.hoverBorderColor = c.border;
+              }
+            });
+          }
+          chart.update();
+        });
+      }
+
+      function applyTheme(t) {
+        html.setAttribute('data-theme', t);
+        localStorage.setItem('ts-theme', t);
+        toggle.textContent = t === 'light' ? '🌙' : '☀️';
+        toggle.setAttribute('aria-label', t === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+        updateCharts(t === 'dark');
+      }
+
+      applyTheme(localStorage.getItem('ts-theme') || 'light');
+      toggle.addEventListener('click', function () {
+        applyTheme(html.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+      });
     })();
   });
 </script>
