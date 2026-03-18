@@ -224,17 +224,18 @@ function buildFireLayer() {
 
 function buildOroratechLayer() {
   var lg = L.layerGroup();
-  L.circle([50.9,11.0], {
-    radius:200000, color:'#7C3AED',
-    fillColor:'rgba(124,58,237,.03)', fillOpacity:1,
-    weight:2, dashArray:'10,8'
+  L.circle([50.9, 11.0], {
+    radius: 200000,
+    color: '#7C3AED',
+    fillColor: '#7C3AED',
+    fillOpacity: 0.03,
+    weight: 2,
+    dashArray: '10,8'
   }).bindPopup(
-    '<div style="font-family:sans-serif;font-size:13px;line-height:1.8;min-width:220px">' +
-    '<strong style="color:#7C3AED;font-size:14px">🛰️ OroraTech Satellite Coverage</strong><br><br>' +
-    '<span style="color:#6B7280">Swath</span>&nbsp;&nbsp;<strong>400 km</strong><br>' +
-    '<span style="color:#6B7280">Base resolution</span>&nbsp;&nbsp;<strong>200 m</strong><br>' +
-    '<span style="color:#6B7280">AI-enhanced</span>&nbsp;&nbsp;<strong>4 m × 4 m detection</strong><br>' +
-    '<span style="color:#6B7280">Status</span>&nbsp;&nbsp;<span style="color:#D97706">⏳ Integration Q2 2026</span></div>'
+    '<strong>OroraTech Satellite Coverage</strong><br>' +
+    '400km swath · 200m resolution<br>' +
+    'AI-enhanced to 4×4m detection<br>' +
+    'Status: Integration Q2 2026'
   ).addTo(lg);
   return lg;
 }
