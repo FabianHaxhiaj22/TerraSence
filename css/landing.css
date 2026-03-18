@@ -390,6 +390,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 400;
   color: #ffffff;
   margin-bottom: 20px;
+  margin-top: 0;
   line-height: 1.2;
   letter-spacing: -0.02em;
   max-width: 720px;
