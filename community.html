@@ -16,13 +16,13 @@
     .comm-hero-stat-divider { width:1px; background:rgba(255,255,255,0.1); align-self:stretch; }
 
     /* ── How it works ── */
-    .how-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; margin-top:56px; }
+    .how-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:56px; }
     .how-step {
       background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);
-      border-radius:16px; padding:36px 28px; position:relative; transition:all 0.3s ease;
+      border-radius:16px; padding:32px; position:relative; transition:all 0.3s ease;
     }
     .how-step:not(:last-child)::after {
-      content:'→'; position:absolute; right:-18px; top:50%; transform:translateY(-50%);
+      content:'→'; position:absolute; right:-14px; top:50%; transform:translateY(-50%);
       color:rgba(82,183,136,0.4); font-size:20px; z-index:2;
     }
     .how-step:hover { background:rgba(255,255,255,0.05); border-color:rgba(82,183,136,0.15); transform:translateY(-4px); }
@@ -133,13 +133,18 @@
     .badge-progress-fill { height:100%; background:linear-gradient(90deg,#2D6A4F,#52B788); border-radius:99px; }
 
     /* ── REWARDS TAB ── */
-    .partners-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .partner-card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:14px; padding:28px 20px; display:flex; flex-direction:column; gap:10px; transition:all 0.3s ease; }
-    .partner-card:hover { background:rgba(255,255,255,0.05); border-color:rgba(82,183,136,0.15); transform:translateY(-4px); }
-    .partner-icon { font-size:30px; }
-    .partner-name { font-size:15px; font-weight:700; color:#fff; font-family:var(--font-body); }
-    .partner-offer { font-size:13px; color:rgba(255,255,255,0.45); line-height:1.6; }
-    .partner-req { font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#52B788; font-family:var(--font-body); margin-top:auto; }
+    .reward-table { display:flex; flex-direction:column; gap:6px; }
+    .reward-header { display:grid; grid-template-columns:190px 1fr 1fr; gap:16px; padding:0 16px 8px; font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.25); font-family:var(--font-body); }
+    .reward-row { display:grid; grid-template-columns:190px 1fr 1fr; gap:16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-left:3px solid transparent; border-radius:12px; padding:14px 16px; align-items:center; transition:background 0.2s; }
+    .reward-row:hover { background:rgba(255,255,255,0.045); }
+    .reward-row.reward-current { background:rgba(82,183,136,0.07); border-color:rgba(82,183,136,0.18); border-left-color:#52B788; }
+    .reward-row.reward-done { opacity:0.55; }
+    .reward-rank-cell { font-family:var(--font-body); line-height:1.4; }
+    .reward-rank-name { font-size:14px; color:#fff; font-weight:600; }
+    .reward-rank-range { font-size:11px; color:rgba(255,255,255,0.3); display:block; margin-top:1px; }
+    .reward-check { color:#52B788; font-weight:700; margin-right:4px; }
+    .reward-unlock { font-size:13px; color:rgba(255,255,255,0.5); font-family:var(--font-body); line-height:1.55; }
+    .reward-prize { font-size:13px; color:#52B788; font-weight:600; font-family:var(--font-body); line-height:1.55; }
 
     /* ── IMPACT SECTION ── */
     .impact-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; }
@@ -203,14 +208,14 @@
       .how-steps { grid-template-columns:repeat(2,1fr); }
       .how-step:not(:last-child)::after { display:none; }
       .badges-grid { grid-template-columns:repeat(2,1fr); }
-      .partners-grid { grid-template-columns:repeat(2,1fr); }
+      .reward-header, .reward-row { grid-template-columns:1fr; }
+      .reward-header { display:none; }
       .impact-stats { grid-template-columns:1fr; }
       .comm-tab { padding:14px 20px; font-size:14px; }
       .comm-tab-pane { padding:32px 24px; }
     }
     @media (max-width:640px) {
       .badges-grid { grid-template-columns:1fr; }
-      .partners-grid { grid-template-columns:1fr; }
       .rank-details { grid-template-columns:1fr; }
       .lb-table th:nth-child(n+4), .lb-table td:nth-child(n+4) { display:none; }
       .comm-hero-stats { gap:20px; }
@@ -637,45 +642,60 @@
 
     <!-- ── TAB 4: REWARDS ── -->
     <div class="comm-tab-pane" id="tab-rewards" role="tabpanel">
-      <p style="font-size:15px;color:rgba(255,255,255,0.45);margin-bottom:36px;max-width:560px;">Our partners provide exclusive benefits to Forest Guardians. Earn observations, unlock rewards.</p>
-      <div class="partners-grid">
-        <div class="partner-card">
-          <div class="partner-icon">🏔️</div>
-          <div class="partner-name">Komoot</div>
-          <div class="partner-offer">Free premium trail maps for Rangers and above</div>
-          <div class="partner-req">↗ Ranger+</div>
+      <h3 style="font-size:20px;color:#fff;margin-bottom:6px;">What you earn at every rank</h3>
+      <p style="font-size:14px;color:rgba(255,255,255,0.4);margin-bottom:24px;font-family:var(--font-body);">Higher ranks unlock exclusive features and real-world rewards from our partners.</p>
+
+      <div class="reward-table">
+        <div class="reward-header">
+          <div>Rank</div>
+          <div>What you unlock</div>
+          <div>Reward</div>
         </div>
-        <div class="partner-card">
-          <div class="partner-icon">🎒</div>
-          <div class="partner-name">Globetrotter</div>
-          <div class="partner-offer">Up to &euro;100 outdoor gear vouchers for active contributors</div>
-          <div class="partner-req">↗ Forester+</div>
+
+        <div class="reward-row reward-done">
+          <div class="reward-rank-cell"><span class="reward-rank-name"><span class="reward-check">✓</span>🌱 Seedling</span><span class="reward-rank-range">0–5 observations</span></div>
+          <div class="reward-unlock">Basic app access, personal map</div>
+          <div class="reward-prize">Digital Forest Guardian certificate</div>
         </div>
-        <div class="partner-card">
-          <div class="partner-icon">🏕️</div>
-          <div class="partner-name">German National Parks</div>
-          <div class="partner-offer">Annual pass for Guardians, free guided tours for Sentinels</div>
-          <div class="partner-req">↗ Guardian+</div>
+
+        <div class="reward-row reward-done">
+          <div class="reward-rank-cell"><span class="reward-rank-name"><span class="reward-check">✓</span>🌿 Sapling</span><span class="reward-rank-range">6–20 observations</span></div>
+          <div class="reward-unlock">See nearby reports</div>
+          <div class="reward-prize">TerraSense sticker pack</div>
         </div>
-        <div class="partner-card">
-          <div class="partner-icon">🌳</div>
-          <div class="partner-name">Plant-for-the-Planet</div>
-          <div class="partner-offer">We plant 1 tree for every 100 verified observations</div>
-          <div class="partner-req">↗ All ranks</div>
+
+        <div class="reward-row reward-current">
+          <div class="reward-rank-cell"><span class="reward-rank-name">🌲 Forester</span><span class="reward-rank-range">21–50 observations · <strong style="color:#52B788;">current</strong></span></div>
+          <div class="reward-unlock">Priority AI verification, forest health data</div>
+          <div class="reward-prize">&euro;10 Decathlon voucher</div>
         </div>
-        <div class="partner-card">
-          <div class="partner-icon">☕</div>
-          <div class="partner-name">Local Cafés</div>
-          <div class="partner-offer">Free coffee at partner locations when you show your Guardian badge</div>
-          <div class="partner-req">↗ Guardian+</div>
+
+        <div class="reward-row">
+          <div class="reward-rank-cell"><span class="reward-rank-name">🏕️ Ranger</span><span class="reward-rank-range">51–100 observations</span></div>
+          <div class="reward-unlock">Validate others&rsquo; reports, contributor wall</div>
+          <div class="reward-prize">&euro;25 outdoor voucher + Ranger badge</div>
         </div>
-        <div class="partner-card" style="opacity:0.4;border-style:dashed;">
-          <div class="partner-icon">➕</div>
-          <div class="partner-name">More coming</div>
-          <div class="partner-offer">We're adding new partners every month. Got a suggestion? <a href="contact.html" style="color:#52B788;">Let us know.</a></div>
-          <div class="partner-req" style="color:rgba(255,255,255,0.3);">—</div>
+
+        <div class="reward-row">
+          <div class="reward-rank-cell"><span class="reward-rank-name">🛡️ Guardian</span><span class="reward-rank-range">101–250 observations</span></div>
+          <div class="reward-unlock">Direct team chat, custom alert zones</div>
+          <div class="reward-prize">&euro;50 voucher + merch pack (t-shirt, bottle)</div>
+        </div>
+
+        <div class="reward-row">
+          <div class="reward-rank-cell"><span class="reward-rank-name">⚔️ Sentinel</span><span class="reward-rank-range">251–500 observations</span></div>
+          <div class="reward-unlock">Beta features, annual summit invite</div>
+          <div class="reward-prize">&euro;100 national park experience</div>
+        </div>
+
+        <div class="reward-row">
+          <div class="reward-rank-cell"><span class="reward-rank-name">🏔️ Forest Elder</span><span class="reward-rank-range">500+ observations</span></div>
+          <div class="reward-unlock">Advisory board, product roadmap input</div>
+          <div class="reward-prize">Free conservation trip weekend</div>
         </div>
       </div>
+
+      <p style="font-size:12px;color:rgba(255,255,255,0.22);margin-top:20px;font-family:var(--font-body);">Rewards powered by: Komoot &nbsp;·&nbsp; Globetrotter &nbsp;·&nbsp; German National Parks &nbsp;·&nbsp; Plant-for-the-Planet &nbsp;·&nbsp; Local Caf&eacute;s</p>
     </div>
 
   </div>

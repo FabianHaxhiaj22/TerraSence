@@ -224,19 +224,8 @@ function buildFireLayer() {
 
 function buildOroratechLayer() {
   var lg = L.layerGroup();
-  L.circle([50.9, 11.0], {
-    radius: 200000,
-    color: '#7C3AED',
-    fillColor: '#7C3AED',
-    fillOpacity: 0.03,
-    weight: 2,
-    dashArray: '10,8'
-  }).bindPopup(
-    '<strong>OroraTech Satellite Coverage</strong><br>' +
-    '400km swath · 200m resolution<br>' +
-    'AI-enhanced to 4×4m detection<br>' +
-    'Status: Integration Q2 2026'
-  ).addTo(lg);
+  var ororaCircle = L.circle([50.9, 11.0], { radius: 200000, color: '#7C3AED', fillColor: '#7C3AED', fillOpacity: 0.03, weight: 2, dashArray: '10,8' }).bindPopup('OroraTech Satellite Coverage<br>400km swath · 200m resolution<br>AI-enhanced: 4×4m detection<br>Status: Integration Q2 2026');
+  ororaCircle.addTo(lg);
   return lg;
 }
 
