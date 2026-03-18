@@ -828,8 +828,10 @@ h1, h2, h3, h4, h5, h6 {
   padding: 36px 28px;
   display: flex;
   flex-direction: column;
-  height: 100%;
 }
+
+/* Reserve badge-height space above every card so all cards start at the same y-position */
+.pricing-grid > .pricing-card { margin-top: 28px; }
 /* Featured card: only a green border tint — no other special treatment */
 .pricing-card.featured {
   border-color: rgba(82,183,136,0.3);
