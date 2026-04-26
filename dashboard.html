@@ -7,7 +7,7 @@
   <meta name="description" content="Live bark beetle risk monitoring dashboard for Thuringian forests." />
 
   <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
 
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/dashboard.css" />
@@ -182,6 +182,30 @@
     </div><!-- /right-panel -->
 
   </main>
+<!-- Mobile bottom navigation (only visible on small screens) -->
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+  <button class="mbn-item active" data-view="overview">
+    <span class="mbn-icon">🗺️</span>
+    <span class="mbn-label">Map</span>
+  </button>
+  <button class="mbn-item" data-view="beetle">
+    <span class="mbn-icon">🪲</span>
+    <span class="mbn-label">Beetle</span>
+  </button>
+  <button class="mbn-item" data-view="fire">
+    <span class="mbn-icon">🔥</span>
+    <span class="mbn-label">Fire</span>
+  </button>
+  <button class="mbn-item" data-view="drought">
+    <span class="mbn-icon">💧</span>
+    <span class="mbn-label">Drought</span>
+  </button>
+  <button class="mbn-item" onclick="location.href='analytics.html'">
+    <span class="mbn-icon">📊</span>
+    <span class="mbn-label">Analytics</span>
+  </button>
+</nav>
+
 </div><!-- /app-shell -->
 
 <!-- ══════════════════════════════════════
@@ -192,7 +216,7 @@
      4. Alerts (depends on TerraData)
      5. Charts (depends on TerraData)
 ══════════════════════════════════════ -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script src="js/data.js"></script>
 <script src="js/map.js"></script>
 <script src="js/alerts.js"></script>
@@ -241,18 +265,28 @@
       setTimeout(function () { TerraMap && TerraMap.invalidate && TerraMap.invalidate(); }, 400);
     });
 
-    // 6. Nav view switching
+    // 6. Nav view switching (sidebar + mobile bottom nav)
+    function activateView(view) {
+      document.querySelectorAll('.nav-item').forEach(function (n) { n.classList.remove('active'); });
+      document.querySelectorAll('.nav-item[data-view="' + view + '"]').forEach(function (n) { n.classList.add('active'); });
+      document.querySelectorAll('.mbn-item[data-view]').forEach(function (n) { n.classList.remove('active'); });
+      document.querySelectorAll('.mbn-item[data-view="' + view + '"]').forEach(function (n) { n.classList.add('active'); });
+      TerraMap.switchView(view);
+      TerraAlerts.switchView(view);
+    }
+
     document.querySelectorAll('.nav-item[data-view]').forEach(function (item) {
       item.addEventListener('click', function () {
-        var view = this.getAttribute('data-view');
-        // Skip non-view items (Analytics, Settings have no data-view)
-        document.querySelectorAll('.nav-item').forEach(function (n) { n.classList.remove('active'); });
-        this.classList.add('active');
-        TerraMap.switchView(view);
-        TerraAlerts.switchView(view);
+        activateView(this.getAttribute('data-view'));
       });
       item.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') this.click();
+      });
+    });
+
+    document.querySelectorAll('.mbn-item[data-view]').forEach(function (item) {
+      item.addEventListener('click', function () {
+        activateView(this.getAttribute('data-view'));
       });
     });
 

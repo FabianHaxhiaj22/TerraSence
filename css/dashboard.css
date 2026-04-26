@@ -715,6 +715,41 @@ html, body { height: 100%; overflow: hidden; }
   color: var(--text-secondary) !important;
 }
 
+/* ── Mobile bottom navigation ── */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: var(--bg-sidebar);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 8px 4px max(8px, env(safe-area-inset-bottom));
+  display: none;
+  grid-template-columns: repeat(5, 1fr);
+}
+.mbn-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.45);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: var(--font-body);
+}
+.mbn-item:hover, .mbn-item.active {
+  color: #52B788;
+}
+.mbn-item.active { background: rgba(82,183,136,0.12); }
+.mbn-icon { font-size: 20px; line-height: 1; }
+.mbn-label { font-size: 10px; font-weight: 600; letter-spacing: 0.02em; }
+
 /* ── Responsive ── */
 @media (max-width: 1200px) {
   .main-content { grid-template-columns: 1fr 320px; }
@@ -722,10 +757,34 @@ html, body { height: 100%; overflow: hidden; }
   .app-shell { grid-template-columns: 200px 1fr; }
 }
 @media (max-width: 960px) {
-  .app-shell { grid-template-columns: 1fr; grid-template-rows: 56px 1fr; }
+  html, body { overflow: auto; }
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: 56px 1fr;
+    height: auto;
+    min-height: 100dvh;
+    padding-bottom: 64px; /* space for mobile bottom nav */
+    overflow: visible;
+  }
   .sidebar { display: none; }
-  .main-content { grid-template-columns: 1fr; grid-template-rows: 55vh 1fr; }
-  .right-panel { overflow-y: auto; }
+  .topbar { grid-column: 1; }
+  .main-content {
+    grid-column: 1;
+    grid-template-columns: 1fr;
+    grid-template-rows: 50vh auto;
+    overflow: visible;
+    height: auto;
+  }
+  #map { min-height: 50vh; height: 50vh; }
+  .right-panel { overflow-y: visible; height: auto; }
+  .mobile-bottom-nav { display: grid; }
+  /* Map overlays on mobile */
+  .map-stats-overlay { flex-wrap: wrap; max-width: calc(100vw - 24px); gap: 6px; }
+  .map-stat-chip { font-size: 11px; padding: 5px 9px; }
+  .map-layer-toggle { min-width: 140px; font-size: 12px; }
+  /* Topbar simplification on mobile */
+  .topbar-date { display: none; }
+  .search-input { max-width: none; flex: 1; }
 }
 
 /* ── Leaflet popup — dark mode overrides ── */
