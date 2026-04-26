@@ -79,6 +79,11 @@
        TOP BAR
   ══════════════════════════════════════ -->
   <header class="topbar" role="banner">
+    <a href="index.html" class="topbar-home-btn" aria-label="Back to home">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M2 6.5L8 2L14 6.5V14H10.5V10H5.5V14H2V6.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+    </a>
     <div class="search-input">
       <svg class="search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
         <circle cx="6" cy="6" r="5" stroke="#6B7280" stroke-width="1.5"/>
@@ -121,43 +126,52 @@
 
       <!-- Layer toggle control -->
       <div class="map-layer-toggle" id="layer-toggle-panel" role="group" aria-label="Map layer controls">
-        <div class="layer-toggle-title">Map Layers</div>
+        <div class="layer-toggle-title">
+          Map Layers
+          <button class="layer-toggle-btn" id="layer-toggle-btn" aria-label="Collapse map layers" aria-expanded="true" title="Toggle layers panel">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
 
-        <label class="layer-item">
-          <input type="checkbox" data-layer="ndvi" checked aria-label="Toggle NDVI forest health layer" />
-          <span class="layer-dot" style="background:#2D6A4F;"></span>
-          Forest Health (NDVI)
-        </label>
+        <div class="layer-toggle-body" id="layer-toggle-body">
+          <label class="layer-item">
+            <input type="checkbox" data-layer="ndvi" checked aria-label="Toggle NDVI forest health layer" />
+            <span class="layer-dot" style="background:#2D6A4F;"></span>
+            Forest Health (NDVI)
+          </label>
 
-        <label class="layer-item">
-          <input type="checkbox" data-layer="beetle" checked aria-label="Toggle bark beetle risk zones" />
-          <span class="layer-dot" style="background:#DC2626;"></span>
-          Beetle Risk Zones
-        </label>
+          <label class="layer-item">
+            <input type="checkbox" data-layer="beetle" checked aria-label="Toggle bark beetle risk zones" />
+            <span class="layer-dot" style="background:#DC2626;"></span>
+            Beetle Risk Zones
+          </label>
 
-        <label class="layer-item">
-          <input type="checkbox" data-layer="sensors" checked aria-label="Toggle Dryad sensor markers" />
-          <span class="layer-dot" style="background:#16A34A;"></span>
-          Dryad Sensors
-        </label>
+          <label class="layer-item">
+            <input type="checkbox" data-layer="sensors" checked aria-label="Toggle Dryad sensor markers" />
+            <span class="layer-dot" style="background:#16A34A;"></span>
+            Dryad Sensors
+          </label>
 
-        <label class="layer-item">
-          <input type="checkbox" data-layer="weather" checked aria-label="Toggle weather station markers" />
-          <span class="layer-dot" style="background:#3B82F6;"></span>
-          Weather Stations
-        </label>
+          <label class="layer-item">
+            <input type="checkbox" data-layer="weather" checked aria-label="Toggle weather station markers" />
+            <span class="layer-dot" style="background:#3B82F6;"></span>
+            Weather Stations
+          </label>
 
-        <label class="layer-item">
-          <input type="checkbox" data-layer="citizen" checked aria-label="Toggle citizen report pins" />
-          <span class="layer-dot" style="background:#8B5CF6;"></span>
-          Citizen Reports
-        </label>
+          <label class="layer-item">
+            <input type="checkbox" data-layer="citizen" checked aria-label="Toggle citizen report pins" />
+            <span class="layer-dot" style="background:#8B5CF6;"></span>
+            Citizen Reports
+          </label>
 
-        <label class="layer-item">
-          <input type="checkbox" data-layer="ororatech" checked aria-label="Toggle OroraTech satellite coverage" />
-          <span class="layer-dot" style="background:#7C3AED;border-radius:2px;"></span>
-          OroraTech Satellite
-        </label>
+          <label class="layer-item">
+            <input type="checkbox" data-layer="ororatech" checked aria-label="Toggle OroraTech satellite coverage" />
+            <span class="layer-dot" style="background:#7C3AED;border-radius:2px;"></span>
+            OroraTech Satellite
+          </label>
+        </div>
       </div>
 
       <!-- Map stats overlay -->
@@ -265,7 +279,25 @@
       setTimeout(function () { TerraMap && TerraMap.invalidate && TerraMap.invalidate(); }, 400);
     });
 
-    // 6. Nav view switching (sidebar + mobile bottom nav)
+    // 6. Layer panel collapse/expand
+    (function () {
+      var btn  = document.getElementById('layer-toggle-btn');
+      var body = document.getElementById('layer-toggle-body');
+      var panel = document.getElementById('layer-toggle-panel');
+      if (!btn || !body) return;
+      var collapsed = localStorage.getItem('ts-layers-collapsed') === '1';
+      function apply(c) {
+        collapsed = c;
+        panel.classList.toggle('layers-collapsed', c);
+        btn.setAttribute('aria-expanded', c ? 'false' : 'true');
+        btn.setAttribute('aria-label', c ? 'Expand map layers' : 'Collapse map layers');
+        localStorage.setItem('ts-layers-collapsed', c ? '1' : '0');
+      }
+      apply(collapsed);
+      btn.addEventListener('click', function () { apply(!collapsed); });
+    })();
+
+    // 7. Nav view switching (sidebar + mobile bottom nav)
     function activateView(view) {
       document.querySelectorAll('.nav-item').forEach(function (n) { n.classList.remove('active'); });
       document.querySelectorAll('.nav-item[data-view="' + view + '"]').forEach(function (n) { n.classList.add('active'); });

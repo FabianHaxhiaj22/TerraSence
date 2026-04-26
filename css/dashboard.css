@@ -218,6 +218,26 @@ html, body { height: 100%; overflow: hidden; }
   40% { transform: scale(1.25); }
 }
 
+/* ── Topbar home button (mobile only) ── */
+.topbar-home-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: all var(--transition);
+  text-decoration: none;
+}
+.topbar-home-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
 /* ── Theme toggle button ── */
 .theme-toggle {
   width: 36px;
@@ -290,7 +310,7 @@ html, body { height: 100%; overflow: hidden; }
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-card);
-  padding: 12px 14px;
+  padding: 10px 14px;
   min-width: 180px;
   box-shadow: var(--shadow-card);
   transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
@@ -301,7 +321,40 @@ html, body { height: 100%; overflow: hidden; }
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-secondary);
-  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  user-select: none;
+}
+.layer-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+.layer-toggle-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+.layer-toggle-btn svg { transition: transform 0.25s ease; }
+.layers-collapsed .layer-toggle-btn svg { transform: rotate(-90deg); }
+.layer-toggle-body {
+  overflow: hidden;
+  max-height: 300px;
+  margin-top: 10px;
+  transition: max-height 0.28s ease, margin-top 0.28s ease, opacity 0.2s ease;
+  opacity: 1;
+}
+.layers-collapsed .layer-toggle-body {
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
 }
 .layer-item {
   display: flex;
@@ -785,6 +838,9 @@ html, body { height: 100%; overflow: hidden; }
   /* Topbar simplification on mobile */
   .topbar-date { display: none; }
   .search-input { max-width: none; flex: 1; }
+  .topbar-home-btn { display: flex; }
+  /* Auto-collapse layer panel on mobile */
+  #layer-toggle-panel { min-width: 140px; }
 }
 
 /* ── Leaflet popup — dark mode overrides ── */
@@ -824,6 +880,15 @@ html, body { height: 100%; overflow: hidden; }
 [data-theme="dark"] .layer-toggle-title {
   color: rgba(255,255,255,0.4);
   border-color: rgba(255,255,255,0.06);
+}
+[data-theme="dark"] .layer-toggle-btn {
+  border-color: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.5);
+}
+[data-theme="dark"] .layer-toggle-btn:hover {
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.9);
 }
 [data-theme="dark"] .layer-item {
   color: rgba(255,255,255,0.7);
