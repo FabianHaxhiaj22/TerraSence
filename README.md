@@ -1,15 +1,17 @@
 # TerraSense — Forest Intelligence Platform
 
-> Built in **one week** during the **Bauhaus-Universität Weimar** spring school course:
+> 🏆 Award-winning project, built in **one week** during the **Bauhaus-Universität Weimar** spring school course
 > *"Are you an Europreneur? Startup Challenge Weimar"*
+
+**[Open the live demo](https://fabianhaxhiaj22.github.io/TerraSence/)**
 
 TerraSense is an AI-powered forest monitoring platform focused on bark beetle risk detection in Thuringia, Germany. It fuses satellite imagery, IoT sensor data, and citizen observations into a single real-time dashboard that predicts forest threats weeks before they become disasters.
 
 ---
 
-## Live Demo
+## Run it
 
-Open `index.html` in any modern browser — no server, no build step, no API keys required.
+The live demo is at **https://fabianhaxhiaj22.github.io/TerraSence/**. To run it locally, open `index.html` in any modern browser. There's no server, build step or API key.
 
 ---
 
